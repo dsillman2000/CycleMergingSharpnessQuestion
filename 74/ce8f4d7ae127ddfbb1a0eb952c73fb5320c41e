@@ -1,0 +1,21 @@
+README.md
+  s_e8d58639cf43f4::t_3bde1ebde942e6 42
+paper/main.tex
+  s_e8d58639cf43f4::t_6a853354316ef3 49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "74ce8f4d7ae127ddfbb1a0eb952c73fb5320c41e",
+  "prompts": {},
+  "sessions": {
+    "s_e8d58639cf43f4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d985af775ffef8D3Gkeke3Tf13",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
