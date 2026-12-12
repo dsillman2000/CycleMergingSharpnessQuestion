@@ -29,3 +29,11 @@ The technical note rebuilds with `make paper` (two LuaLaTeX passes; `wade.cls`, 
 - `CycleMergingSharpness/Lib/` — reusable finite-graph, analysis, and time-inhomogeneous Markov chain modules strictly needed for the lower bound (`AbelSummation`, `PowerSum`, `WeightedOccupation`, `TimeInhomogeneous`, `TotalVariation`, `Cycle`, and `DoubleBarbell*`).
 - `CycleMergingSharpness/P25_EJP1456/` — `Conjectures.lean` (statement of `Question_2_4_sharp`) and `LowerBound.lean` (proof of `question_2_4_sharp`).
 - `paper/` — pure LaTeX technical note (`main.tex` → `main.pdf`).
+
+## License
+
+- Lean sources: Apache License 2.0 (`LICENSE`), matching mathlib so that either side can reuse the other.
+- Technical note (`paper/`): CC BY 4.0 (`paper/LICENSE`).
+- Bundled LaTeX packages and fonts keep their own licenses; see `THIRD-PARTY.md`.
+
+If you build on this, `CITATION.cff` gives the machine-readable citation, including the Moumeni paper it formalizes.

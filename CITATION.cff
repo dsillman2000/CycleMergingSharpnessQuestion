@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "CycleMergingSharpnessQuestion: Lean 4 formalization of a sharp merging-time exponent for Question 2.4 of Moumeni (2026)"
+type: software
+authors:
+  - family-names: Sillman
+    given-names: David
+    affiliation: Independent researcher
+    website: "https://www.dsillman.com"
+repository-code: "https://github.com/dsillman2000/CycleMergingSharpnessQuestion"
+license: Apache-2.0
+abstract: >-
+  A Lean 4 + mathlib formalization of a fixed-threshold lower bound for the
+  N^(2/(1-alpha)) merging-time exponent of time-inhomogeneous Markov chains with
+  non-decreasing conductances on the cycle, answering Question 2.4 of Moumeni,
+  Electron. J. Probab. 31 (2026), paper 6, under a factor-of-two normalization of
+  the edge floor and at the fixed threshold eta = 1/4. The main declaration is
+  CycleMergingSharpness.P25_EJP1456.question_2_4_sharp.
+references:
+  - type: article
+    title: "Quantitative merging for time inhomogeneous Markov chains in non-decreasing environments via functional inequalities"
+    authors:
+      - family-names: Moumeni
+        given-names: Nordine Anis
+    journal: Electronic Journal of Probability
+    volume: 31
+    year: 2026
+    doi: "10.1214/25-EJP1456"
+    notes: "Paper 6; Question 2.4 is on p. 12."
