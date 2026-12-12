@@ -1,0 +1,29 @@
+lake-manifest.json
+  s_b96c274eff972a::t_2b4c6c8d2f2edb 1-96
+lean-toolchain
+  s_025e31d30b1fdc::t_12cbff5ad9151b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a7d27f1e9b79b458711bfcf8896803d676fe9e08",
+  "prompts": {},
+  "sessions": {
+    "s_025e31d30b1fdc": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd8bd12b7ffegGy1BBj3zBBSxb",
+        "model": "hy4-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    },
+    "s_b96c274eff972a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db9a57608ffescxZH0rvCIIUuN",
+        "model": "hy4-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
