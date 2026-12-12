@@ -81,16 +81,23 @@ def main() -> None:
     print(f"alpha={args.alpha}, eta={args.eta}, predicted exponent 2/(1-alpha)={predicted:.4f}")
     print(f"{'N':>6} {'T_mer':>10} {'T_mer / N^pred':>16}")
 
-    log_n, log_t = [], []
+    log_n, log_t, ratios = [], [], []
     for N in args.sizes:
         t_mer = merging_time(N, args.alpha, args.eta)
         ratio = t_mer / (N ** predicted)
         print(f"{N:>6} {t_mer:>10} {ratio:>16.6f}")
         log_n.append(math.log(N))
         log_t.append(math.log(t_mer))
+        ratios.append(ratio)
 
     slope = ols_slope(log_n, log_t)
+    mean_ratio = sum(ratios) / len(ratios)
+    rel_spread = (max(ratios) - min(ratios)) / mean_ratio
     print(f"\nOLS log-log slope over N={args.sizes}: {slope:.4f} (predicted {predicted:.4f})")
+    print(
+        f"Prefactor T_mer / N^pred spread: {rel_spread:.4f} ({100 * rel_spread:.2f}%)"
+        f" [min={min(ratios):.6f}, max={max(ratios):.6f}]"
+    )
 
 
 if __name__ == "__main__":

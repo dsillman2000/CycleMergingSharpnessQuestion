@@ -39,7 +39,7 @@ The technical note rebuilds with `make paper` (two LuaLaTeX passes; `wade.cls`, 
 python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 48 64 80 96
 ```
 
-At `alpha = 0.5` (predicted exponent `2/(1 - alpha) = 4.00`), this gives `T_mer(1/4) = 9121, 28559, 69738, 145071` with OLS log-log slope `3.9912`.
+At `alpha = 0.5` (predicted exponent `2/(1 - alpha) = 4.00`), this gives `T_mer(1/4) = 9121, 28559, 69738, 145071`, with `T_mer(1/4) / N^4` flat within `1%` (`0.001702`–`0.001718`, spread `0.93%`) and OLS log-log slope `3.9912`.
 
 ## License
 

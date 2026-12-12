@@ -40,6 +40,10 @@ jobs:
           assert m, "Missing slope line"
           slope = float(m.group(1))
           assert 3.95 < slope < 4.05, f"Unexpected slope: {slope}"
-          print(f"Verified slope={slope:.4f} within (3.95, 4.05)")
+          ms = re.search(r"Prefactor T_mer / N\^pred spread:\s*([0-9.]+)", txt)
+          assert ms, "Missing prefactor spread line"
+          spread = float(ms.group(1))
+          assert spread < 0.02, f"Unexpected prefactor spread: {spread}"
+          print(f"Verified slope={slope:.4f} within (3.95, 4.05) and spread={100*spread:.2f}% < 2%")
           '
           rm -f dp.out
