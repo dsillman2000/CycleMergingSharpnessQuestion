@@ -32,14 +32,14 @@ jobs:
           python-version: '3.12'
       - name: Run double-barbell DP exponent check
         run: |
-          python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 32 40 48 56 64 | tee dp.out
+          python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 48 64 80 96 | tee dp.out
           python3 -c '
           import re
           txt = open("dp.out").read()
           m = re.search(r"OLS log-log slope over .*?:\s*([0-9.]+)", txt)
           assert m, "Missing slope line"
           slope = float(m.group(1))
-          assert 3.85 < slope < 4.10, f"Unexpected slope: {slope}"
-          print(f"Verified slope={slope:.4f} within (3.85, 4.10)")
+          assert 3.95 < slope < 4.05, f"Unexpected slope: {slope}"
+          print(f"Verified slope={slope:.4f} within (3.95, 4.05)")
           '
           rm -f dp.out
