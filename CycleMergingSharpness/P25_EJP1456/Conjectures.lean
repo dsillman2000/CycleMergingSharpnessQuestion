@@ -46,7 +46,7 @@ the corresponding choices explicit.
   question, and is therefore not restated in Lean.
 
 This file only *states* the proposition. It is proved in
-`EJP/P25_EJP1456/LowerBound.lean` as `question_2_4_sharp`, via the double-barbell
+`CycleMergingSharpness/P25_EJP1456/LowerBound.lean` as `question_2_4_sharp`, via the double-barbell
 construction and the excursion estimate; no axiom or `sorry` occurs in the proof.
 
 The precise claim established there, and the one a reader should cite: for the
