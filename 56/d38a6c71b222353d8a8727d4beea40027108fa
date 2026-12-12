@@ -1,0 +1,16 @@
+README.md
+  h_4cc74772b10fd4 32-40
+scripts/double_barbell_dp.py
+  h_4cc74772b10fd4 1-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "56d38a6c71b222353d8a8727d4beea40027108fa",
+  "prompts": {},
+  "humans": {
+    "h_4cc74772b10fd4": {
+      "author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
