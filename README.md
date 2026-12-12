@@ -29,6 +29,15 @@ The technical note rebuilds with `make paper` (two LuaLaTeX passes; `wade.cls`, 
 - `CycleMergingSharpness/Lib/` — reusable finite-graph, analysis, and time-inhomogeneous Markov chain modules strictly needed for the lower bound (`AbelSummation`, `PowerSum`, `WeightedOccupation`, `TimeInhomogeneous`, `TotalVariation`, `Cycle`, and `DoubleBarbell*`).
 - `CycleMergingSharpness/P25_EJP1456/` — `Conjectures.lean` (statement of `Question_2_4_sharp`) and `LowerBound.lean` (proof of `question_2_4_sharp`).
 - `paper/` — pure LaTeX technical note (`main.tex` → `main.pdf`).
+- `scripts/double_barbell_dp.py` — standalone deterministic dynamic program (stdlib only) evolving `K_1 ... K_t` on `doubleBarbell N alpha` to check `T_mer(1/4)` scaling.
+
+## Numerical check
+
+```sh
+python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 48 64 80 96
+```
+
+At `alpha = 0.5` (predicted exponent `2/(1 - alpha) = 4.00`), this gives `T_mer(1/4) = 9121, 28559, 69738, 145071` with OLS log-log slope `3.9912`.
 
 ## License
 
