@@ -7,6 +7,8 @@ A self-contained Lean 4 + mathlib formalization of a fixed-threshold spatial-exp
 
 The accompanying technical note is in `paper/main.pdf` (source `paper/main.tex`).
 
+This project is maintained by David Sillman with AI assistance (Anomaly OpenCode, Google Antigravity).
+
 ## Summary
 
 - **Main theorem:** `question_2_4_sharp : Question_2_4_sharp` in `CycleMergingSharpness/P25_EJP1456/LowerBound.lean`.
