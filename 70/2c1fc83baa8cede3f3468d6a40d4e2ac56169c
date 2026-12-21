@@ -1,0 +1,23 @@
+paper/main.tex
+  s_556d125f221cf4::t_a40eee935b6ba5 32,41,46,52,57
+  s_556d125f221cf4::t_3e13be5c998df1 62,75-76,91,95-96
+  s_556d125f221cf4::t_647e67f361c9eb 85
+  s_556d125f221cf4::t_9f44d7cb75585d 9,27,30,34,36,39,42-44,47,49-50,60-61,63-69,74,79-82,86-90,92-94,97-99
+  s_556d125f221cf4::t_7cf7889077d150 100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "702c1fc83baa8cede3f3468d6a40d4e2ac56169c",
+  "prompts": {},
+  "sessions": {
+    "s_556d125f221cf4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d65eaa349ffdweX4uAF4GtifMB",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
