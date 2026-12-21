@@ -1,0 +1,28 @@
+CycleMergingSharpness/P25_EJP1456/LowerBound.lean
+  s_556d125f221cf4::t_e486e25b8d5174 415-498
+README.md
+  s_556d125f221cf4::t_8d411da955ef21 14-16,32,42
+CycleMergingSharpness/P25_EJP1456/Conjectures.lean
+  s_556d125f221cf4::t_ae7c2a66d4b65e 59-64,71-74
+paper/main.tex
+  s_556d125f221cf4::t_1a85d5b75be6a0 53
+  s_556d125f221cf4::t_853facb9e666e6 63,70,74
+AGENTS.md
+  s_556d125f221cf4::t_cd019a7968bd8e 15-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c991685461bfe880f7ba2c31d5a5d5d3b8cadf6",
+  "prompts": {},
+  "sessions": {
+    "s_556d125f221cf4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d65eaa349ffdweX4uAF4GtifMB",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
