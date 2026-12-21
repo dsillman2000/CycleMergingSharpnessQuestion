@@ -32,8 +32,12 @@ the corresponding choices explicit.
 * Examples 2.1 and 2.3 assume $c_0 = 1$ on the edges *and* $\varphi(t) = t^\alpha$
   for all $t \ge 1$. Each vertex has two incident edges, so $c_t \ge c_0$ forces
   $\pi_t(x) \ge 2$, while $1^\alpha = 1$: the equality cannot hold at $t = 1$.
-  The proposition rescales the floor to $c_t \ge 1/2$, which gives $\pi_1(x) \ge 1$
-  and keeps the growth condition intact.
+  We keep the paper's edge floor $c_t(x,y) \ge c_0 = 1$ and repair the
+  normalization by setting $\varphi(t) = \sup_x \pi_t(x) = 2t^\alpha$ for
+  $t \ge 1$. Equivalently, after rescaling all conductances by $1/2$, the Lean
+  proposition uses the internal coordinates $c_t(x,y) \ge 1/2$ with
+  $\varphi(t) = t^\alpha$. Both the lazy kernels $K_t = \tfrac12(I + P_t)$ and
+  the merging time $T_{\mathrm{mer}}(\eta)$ are invariant under this rescaling.
 * The floor cannot simply be dropped. Zero-conductance edges split the cycle into
   blocks, and a family that disconnects $\{0,1\}$ from the rest admits no merging
   at all, so the lower bound on $T_{\mathrm{mer}}$ would hold for every constant
@@ -43,18 +47,27 @@ the corresponding choices explicit.
   $1/(1-\alpha)$, unlike Theorem 1.8. The proposition asks only for the exponent,
   at the fixed level $\eta = 1/4$. The matching upper bound is the paper's
   Theorem 1.8 with Example 2.3; it is a proved theorem, not part of the open
-  question, and is therefore not restated in Lean.
+  question, and is therefore not restated in Lean. At fixed $\eta$, that upper
+  bound still contains the $(\log N)^{1/(1-\alpha)}$ factor.
 
-This file only *states* the proposition. It is proved in
-`CycleMergingSharpness/P25_EJP1456/LowerBound.lean` as `question_2_4_sharp`, via the double-barbell
+This file only *states* the propositions. The main asymptotic theorem is
+`question_2_4_sharp_asymptotic` in
+`CycleMergingSharpness/P25_EJP1456/LowerBound.lean`, with explicit
+$b_0(\alpha) = ((1-\alpha)/(32\cdot 96))^{1/(1-\alpha)}$ and
+$N_0(\alpha) = \max\{192, \lceil(192/(1-\alpha))^{1/\alpha}\rceil + 1\}$;
+`question_2_4_sharp` is the all-$N \ge 2$ corollary obtained by absorbing the
+small-$N$ branch into a smaller constant. Both are proved via the double-barbell
 construction and the excursion estimate; no axiom or `sorry` occurs in the proof.
 
 The precise claim established there, and the one a reader should cite: for the
-paper's chain, driven by `K_1, ..., K_t`, the exponent `N^{2/(1-alpha)}` in
-Question 2.4 is *attained* at the fixed level `eta = 1/4`, under the normalization
-repair `c_t >= 1/2` in place of the paper's inconsistent `c_t >= c_0 = 1`. It does
-not establish the `log(1/eta)` dependence of the printed display, and the constant
-`b(alpha)` is not sharp.
+paper's chain, driven by $K_1, \dots, K_t$, the polynomial exponent
+$N^{2/(1-\alpha)}$ in Question 2.4 is *attained* at the fixed level
+$\eta = 1/4$, under the normalization repair keeping the paper's floor
+$c_t \ge 1$ with $\varphi(t) = 2t^\alpha$ (equivalently the Lean coordinates
+$c_t \ge 1/2$ with $\varphi(t) = t^\alpha$). It does not match the
+$(\log N)^{1/(1-\alpha)}$ factor of Theorem 1.8, does not establish the
+$\log(1/\eta)$ dependence of the printed display, and the constant $b(\alpha)$
+is not sharp.
 
 The definitions are not merely stated: `CycleMergingSharpness.Lib.FinGraph.Cycle` proves that the lazy
 kernel has unit row sums (`lazyKernel_sum`), that the time-`t` laws are probability
@@ -74,7 +87,7 @@ theorem not_mergesBy_iff {N : ℕ} [NeZero N] (c : CondFamily N) (t : ℕ) (x y 
   unfold MergesBy
   exact not_le
 
-/-- **Question 2.4** (Moumeni, EJP 31 (2026), paper 6, p. 12), as a proposition.
+/-- **Question 2.4** (Moumeni, EJP 31 (2026), paper 6, p. 12), in all-$N \ge 2$ form.
 
 For every $\alpha \in (0,1)$ there is a constant $b = b(\alpha) > 0$ such that for
 every $N \ge 2$ some non-decreasing, symmetric, edge-supported conductance family
@@ -82,9 +95,12 @@ on $\mathbb{Z}/N\mathbb{Z}$ with masses bounded above by $t^\alpha$ and attainin
 $t^\alpha$ at every $t \ge 1$ keeps two starting points at total variation
 distance greater than $1/4$ until time $b\,N^{2/(1-\alpha)}$.
 
-The constant $b$ is uniform in $N$, which is the content of sharpness: the
-$N^{2/(1-\alpha)}$ order cannot be improved. The source states the bound with an
-additional $\eta$-dependent factor; see the module docstring. -/
+This is the all-$N$ corollary (absorbing the small-$N$ branch into $b$); the main
+asymptotic form with explicit $N_0(\alpha)$ and $b_0(\alpha)$ is
+`question_2_4_sharp_asymptotic` in `LowerBound.lean`. The constant $b$ is uniform
+in $N$, so the polynomial order $N^{2/(1-\alpha)}$ cannot be improved at fixed
+$\eta = 1/4$. The theorem does not address the $(\log N)^{1/(1-\alpha)}$ factor of
+Theorem 1.8 or the $\eta \to 0$ dependence; see the module docstring. -/
 @[expose] def Question_2_4_sharp : Prop :=
   ∀ α : ℝ, 0 < α → α < 1 →
     ∃ b : ℝ, 0 < b ∧ ∀ (N : ℕ) [NeZero N], 2 ≤ N →

@@ -217,10 +217,15 @@ private theorem doubleBarbell_delta_lt_quarter {N : ℕ} (hN : 192 ≤ N)
       (by positivity) (by positivity)
   exact ⟨lt_of_le_of_lt hleft_le hmain, lt_of_le_of_lt hright_le hmain⟩
 
-/-- **Affirmative resolution of Question 2.4** (Moumeni, EJP 31 (2026), paper 6, p. 12):
-for every `α ∈ (0, 1)`, there is `b > 0` such that for all `N ≥ 2` there exists a
-non-decreasing symmetric edge-supported conductance family on `ℤ/Nℤ` with edge floor `1/2`
-and mass growth `t^α` whose merging time at level `1/4` is at least `b * N^(2/(1-α))`. -/
+/-- **Polynomial-exponent lower bound for Question 2.4** (Moumeni, EJP 31 (2026), paper 6,
+p. 12), all-$N \ge 2$ form: at the fixed threshold $\eta = 1/4$, for every
+$\alpha \in (0, 1)$ there is $b > 0$ such that for all $N \ge 2$ there exists a
+non-decreasing symmetric edge-supported conductance family on $\mathbb{Z}/N\mathbb{Z}$
+with edge floor $1/2$ and mass growth $t^\alpha$ whose merging time at level $1/4$
+is at least $b N^{2/(1-\alpha)}$. The main asymptotic form with explicit
+$N_0(\alpha)$ and $b_0(\alpha)$ is `question_2_4_sharp_asymptotic` below. The
+$(\log N)^{1/(1-\alpha)}$ factor of Theorem 1.8 and the $\eta \to 0$ dependence
+remain open; $b$ is not sharp. -/
 theorem question_2_4_sharp : Question_2_4_sharp := by
   intro alpha halpha0 halpha1
   have h1α : 0 < 1 - alpha := sub_pos.mpr halpha1
@@ -301,5 +306,110 @@ theorem question_2_4_sharp : Question_2_4_sharp := by
             rw [← Real.rpow_add hN₀_pos]
         _ = 1 := by simp
     exact smallN_not_merges_of_le_one hN c hB T hT
+
+/-- The explicit large-$N$ threshold
+$N_0(\alpha) = \max\{192, \lceil(192/(1-\alpha))^{1/\alpha}\rceil + 1\}$. -/
+@[expose] noncomputable def sharpThresholdN (alpha : ℝ) : ℕ :=
+  max 192 (Nat.ceil ((192 / (1 - alpha)) ^ (1 / alpha)) + 1)
+
+/-- The explicit large-$N$ constant
+$b_0(\alpha) = ((1-\alpha)/(32\cdot 96))^{1/(1-\alpha)}$. -/
+@[expose] noncomputable def sharpConstantB (alpha : ℝ) : ℝ :=
+  ((1 - alpha) / (32 * 96)) ^ (1 / (1 - alpha))
+
+/-- **Main asymptotic lower bound for Question 2.4** (Moumeni, EJP 31 (2026), paper 6,
+p. 12): at the fixed threshold $\eta = 1/4$, for every $\alpha \in (0, 1)$, with
+explicit
+$N_0(\alpha) = \max\{192, \lceil(192/(1-\alpha))^{1/\alpha}\rceil + 1\}$ and
+$b_0(\alpha) = ((1-\alpha)/(32\cdot 96))^{1/(1-\alpha)}$, for every $N \ge N_0(\alpha)$
+there is a non-decreasing symmetric edge-supported conductance family on
+$\mathbb{Z}/N\mathbb{Z}$ with edge floor $1/2$ and mass growth $t^\alpha$ whose
+merging time at level $1/4$ is at least $b_0(\alpha) N^{2/(1-\alpha)}$. Thus the
+polynomial exponent is attained at fixed $\eta = 1/4$; the
+$(\log N)^{1/(1-\alpha)}$ factor of Theorem 1.8 and the $\eta \to 0$ dependence
+remain open, and $b_0(\alpha)$ is not sharp. -/
+theorem question_2_4_sharp_asymptotic (alpha : ℝ) (halpha0 : 0 < alpha)
+    (halpha1 : alpha < 1) :
+    0 < sharpConstantB alpha ∧
+      ∀ (N : ℕ) [NeZero N], sharpThresholdN alpha ≤ N →
+        ∃ c : CondFamily N,
+          Nonnegative c ∧ EdgeLowerBound c (1 / 2) ∧ Symmetric c ∧
+            EdgeSupported c ∧ Nondecreasing c ∧
+            (∀ t : ℕ, 1 ≤ t → (∀ x, mass c t x ≤ (t : ℝ) ^ alpha) ∧
+              ∃ x, mass c t x = (t : ℝ) ^ alpha) ∧
+            ∃ x y : ZMod N, ∀ t : ℕ,
+              (t : ℝ) < sharpConstantB alpha * (N : ℝ) ^ (2 / (1 - alpha)) →
+                ¬ MergesBy c t x y (1 / 4) := by
+  let b₀ : ℝ := sharpConstantB alpha
+  have hb₀ : 0 < b₀ := by
+    dsimp [b₀, sharpConstantB]
+    exact Real.rpow_pos_of_pos (div_pos (sub_pos.mpr halpha1) (by norm_num)) _
+  have hb_le : b₀ ≤ ((1 - alpha) / (32 * 96)) ^ (1 / (1 - alpha)) := by
+    dsimp [b₀, sharpConstantB]
+    exact le_rfl
+  refine ⟨hb₀, fun N _ hN => ?_⟩
+  have hN192 : 192 ≤ N := by
+    have hmax : 192 ≤ sharpThresholdN alpha := by
+      dsimp [sharpThresholdN]
+      exact le_max_left _ _
+    exact le_trans hmax hN
+  have hN12 : 12 ≤ N := by omega
+  have hN24 : 24 ≤ N := by omega
+  refine ⟨doubleBarbell N alpha, doubleBarbell_nonnegative N alpha,
+    doubleBarbell_edgeLowerBound N alpha, doubleBarbell_symmetric N alpha,
+    doubleBarbell_edgeSupported N alpha, doubleBarbell_nondecreasing N alpha halpha0.le,
+    fun t ht => doubleBarbell_growth hN12 ht halpha0.le,
+    0, ((N / 2 : ℕ) : ZMod N), fun T hT => ?_⟩
+  rw [not_mergesBy_iff]
+  have hN_alpha : (192 / (1 - alpha)) ^ (1 / alpha) ≤ (N : ℝ) := by
+    have hceil : (192 / (1 - alpha)) ^ (1 / alpha) ≤
+        (Nat.ceil ((192 / (1 - alpha)) ^ (1 / alpha)) : ℝ) := Nat.le_ceil _
+    have hle : Nat.ceil ((192 / (1 - alpha)) ^ (1 / alpha)) + 1 ≤ N := by
+      have hmaxle : sharpThresholdN alpha ≤ N := hN
+      unfold sharpThresholdN at hmaxle
+      omega
+    have hleR : (Nat.ceil ((192 / (1 - alpha)) ^ (1 / alpha)) : ℝ) ≤ (N : ℝ) := by
+      exact_mod_cast (by omega : Nat.ceil ((192 / (1 - alpha)) ^ (1 / alpha)) ≤ N)
+    exact le_trans hceil hleR
+  have hT₀ : (T : ℝ) < b₀ * (N : ℝ) ^ (2 / (1 - alpha)) := hT
+  obtain ⟨hd1, hd2⟩ := doubleBarbell_delta_lt_quarter hN192 halpha0 halpha1 hb₀
+    hb_le hN_alpha hT₀
+  set delta₁ : ℝ := (1 / (2 * (((N / 4) / 2 : ℕ) : ℝ))) *
+      ((1 + ((N / 4 : ℕ) : ℝ) ^ (1 - alpha) / (1 - alpha)) +
+        ((N / 4 : ℕ) : ℝ) ^ (1 - alpha) +
+        (2 / ((N / 4 - 1 : ℕ) : ℝ)) * (1 + (T : ℝ) ^ (1 - alpha) / (1 - alpha)))
+  set delta₂ : ℝ := (1 / (2 * (((N / 4) / 2 : ℕ) : ℝ))) *
+      ((1 + ((3 * (N / 4) - N / 2 : ℕ) : ℝ) ^ (1 - alpha) / (1 - alpha)) +
+        ((3 * (N / 4) - N / 2 : ℕ) : ℝ) ^ (1 - alpha) +
+        (2 / ((3 * (N / 4) - 1 - N / 2 : ℕ) : ℝ)) *
+          (1 + (T : ℝ) ^ (1 - alpha) / (1 - alpha)))
+  set delta : ℝ := max delta₁ delta₂
+  have hdelta : delta < 1 / 4 := max_lt hd1 hd2
+  have h0 : ∑ u, lawAt (doubleBarbell N alpha) T 0 u * barbellPot N u ≤ delta := by
+    have hpot := lawAt_doubleBarbell_pot_le hN12 alpha 0 T
+    rw [barbellPot_origin hN12, zero_add] at hpot
+    have hocc := doubleBarbell_boundary_occupation_le hN12 halpha0 halpha1 0 T
+    have hsum_eq : ∑ t ∈ Finset.range T,
+          (lawAt (doubleBarbell N alpha) t 0 0 +
+            lawAt (doubleBarbell N alpha) t 0 ((N / 4 - 1 : ℕ) : ZMod N)) /
+            (2 * (((N / 4) / 2 : ℕ) : ℝ) * (heavyWeight (t + 1) alpha + 1)) =
+        (1 / (2 * (((N / 4) / 2 : ℕ) : ℝ))) *
+          ∑ t ∈ Finset.range T,
+            (lawAt (doubleBarbell N alpha) t 0 0 +
+              lawAt (doubleBarbell N alpha) t 0 ((N / 4 - 1 : ℕ) : ZMod N)) /
+              (heavyWeight (t + 1) alpha + 1) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun t _ => ?_
+      field_simp
+    rw [hsum_eq] at hpot
+    have hle1 : ∑ u, lawAt (doubleBarbell N alpha) T 0 u * barbellPot N u ≤ delta₁ :=
+      le_trans hpot (mul_le_mul_of_nonneg_left hocc (by positivity))
+    exact le_trans hle1 (le_max_left _ _)
+  have h1 : 1 - delta ≤
+      ∑ u, lawAt (doubleBarbell N alpha) T ((N / 2 : ℕ) : ZMod N) u * barbellPot N u := by
+    have hge := lawAt_doubleBarbell_antipode_pot_ge hN24 halpha0 halpha1 T
+    have hle : delta₂ ≤ delta := le_max_right _ _
+    linarith
+  exact tvDist_gt_quarter_of_pot hN12 (doubleBarbell N alpha) T delta hdelta h0 h1
 
 end CycleMergingSharpness.P25_EJP1456

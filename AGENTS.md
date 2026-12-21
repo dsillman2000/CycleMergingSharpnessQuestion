@@ -9,18 +9,24 @@ and the numerical check.
 
 ## Status and scope: a proved lower bound, not a resolution of the printed question
 
-- The main theorem is
-  `question_2_4_sharp : Question_2_4_sharp` in
-  `CycleMergingSharpness/P25_EJP1456/LowerBound.lean`. The proposition
+- The main asymptotic theorem is
+  `question_2_4_sharp_asymptotic` in
+  `CycleMergingSharpness/P25_EJP1456/LowerBound.lean`; the all-`N ≥ 2` corollary is
+  `question_2_4_sharp : Question_2_4_sharp` in the same file. The proposition
   `Question_2_4_sharp` is defined in `CycleMergingSharpness/P25_EJP1456/Conjectures.lean`,
   which only *states* it.
-- The result holds for the repaired normalization: `c_t ≥ 1/2` on every edge and
-  `sup_x π_t(x) = t^α` for `t ≥ 1`, at the fixed threshold `η = 1/4`. It does not
-  formalize the `η → 0` dependence of the printed display, and the constant `b(α)` is not
-  sharp.
+- The result holds for the paper-faithful normalization we state: keep the paper's floor
+  `c_t ≥ c_0 = 1` and repair the normalization to `φ(t) = 2t^α` for `t ≥ 1`; equivalently,
+  in the Lean-internal coordinates one rescales all conductances by `1/2` and uses
+  `c_t ≥ 1/2` with `sup_x π_t(x) = t^α`. It works at the fixed threshold `η = 1/4`, with
+  explicit `N_0(α)` and `b_0(α)` in the asymptotic theorem and an all-`N ≥ 2` corollary
+  with a smaller constant. It does not match the `(log N)^{1/(1-α)}` factor of Theorem 1.8,
+  does not formalize the `η → 0` dependence of the printed display, and the constant
+  `b(α)` is not sharp.
 - The printed normalization `c_t ≥ c_0 = 1` together with `φ(t) = t^α` is inconsistent at
   `t = 1`: a cycle vertex has two incident edges, so `π_1(x) ≥ 2` while `1^α = 1`. The
-  floor `c_t ≥ 1/2` is the repair, not a convenience to be dropped or generalized away.
+  repair is to set `φ(t) = 2t^α` at the paper's floor (or equivalently rescale to
+  `c_t ≥ 1/2` with `φ(t) = t^α`), not a convenience to be dropped or generalized away.
   Never present the result as settling the paper's literal normalization; say "for the
   paper's chain under the normalization repair".
 - No `sorry` and no non-standard axioms anywhere; the build must stay that way. Do not add
@@ -82,9 +88,11 @@ than no claim at all.
   `Conjectures.lean`, `LowerBound.lean` and `Lib/FinGraph/DoubleBarbell.lean`. When you
   edit one of those files above a linked declaration, update every affected `#L...`
   number, then run `make paper` and check the links in `paper/main.pdf`.
-- Keep the note's scope language identical to `Conjectures.lean`: repaired floor
-  `c_t ≥ 1/2`, fixed `η = 1/4`, exponent only, `b(α)` not sharp, printed `log(1/η)`
-  dependence not formalized.
+- Keep the note's scope language identical to `Conjectures.lean`: paper-faithful floor
+  `c_t ≥ 1` with `φ(t) = 2t^α` (Lean-internal `c_t ≥ 1/2`, `φ(t) = t^α`), fixed
+  `η = 1/4`, polynomial exponent only, explicit `N_0(α)`/`b_0(α)` with all-`N ≥ 2`
+  corollary, `b(α)` not sharp, `(log N)^{1/(1-α)}` factor of Theorem 1.8 and printed
+  `log(1/η)` dependence not formalized.
 - Keep `README.md` consistent with the note and the script: the main theorem name, the
   normalization, the four `T_mer` values, the slope, and the spread.
 - `scripts/double_barbell_dp.py` is a deterministic check of the same chain, not part of

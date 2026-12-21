@@ -11,9 +11,9 @@ This project is maintained by David Sillman with AI assistance (Anomaly OpenCode
 
 ## Summary
 
-- **Main theorem:** `question_2_4_sharp : Question_2_4_sharp` in `CycleMergingSharpness/P25_EJP1456/LowerBound.lean`.
-- **Scope & normalization:** Uses the rescaled nearest-neighbor edge floor $c_t(x,y) \ge 1/2$ with $\sup_x \pi_t(x) = t^\alpha$ for $t \ge 1$ (equivalently $c_t \ge 1$ with $\varphi(t) = 2t^\alpha$, leaving $K_t$ and $T_{\mathrm{mer}}$ invariant) and fixes the merging threshold $\eta = 1/4$. For every $\alpha \in (0, 1)$, it proves there exists $b(\alpha) > 0$ such that for all $N \ge 2$, the double-barbell conductance family on $\mathbb{Z}/N\mathbb{Z}$ satisfies $T_{\mathrm{mer}}(1/4) \ge b(\alpha)\,N^{2/(1-\alpha)}$. The $\eta \to 0$ dependence is not formalized.
-- **No `sorry`** and no non-standard axioms.
+- **Main theorem:** `question_2_4_sharp_asymptotic` in `CycleMergingSharpness/P25_EJP1456/LowerBound.lean`; the all-$N \ge 2$ corollary is `question_2_4_sharp : Question_2_4_sharp` in the same file.
+- **Scope & normalization:** We keep the paper's nearest-neighbor edge floor $c_t(x,y) \ge c_0 = 1$ and repair the $t = 1$ normalization by setting $\varphi(t) = \sup_x \pi_t(x) = 2t^\alpha$ for $t \ge 1$. Equivalently, in the internal coordinates of the Lean statement, all conductances are rescaled by $1/2$: $c_t(x,y) \ge 1/2$ with $\varphi(t) = t^\alpha$; the lazy kernels $K_t$ and $T_{\mathrm{mer}}$ are invariant under this rescaling. At the fixed merging threshold $\eta = 1/4$, for every $\alpha \in (0, 1)$, with $b_0(\alpha) = ((1-\alpha)/(32\cdot 96))^{1/(1-\alpha)}$ and $N_0(\alpha) = \max\{192, \lceil(192/(1-\alpha))^{1/\alpha}\rceil + 1\}$, the double-barbell conductance family on $\mathbb{Z}/N\mathbb{Z}$ satisfies $T_{\mathrm{mer}}(1/4) \ge b_0(\alpha)\,N^{2/(1-\alpha)}$ for all $N \ge N_0(\alpha)$. The all-$N \ge 2$ form uses the smaller constant $b(\alpha) = \min\{b_0(\alpha), N_0(\alpha)^{-2/(1-\alpha)}\}$. Since Theorem 1.8 with Example 2.3 gives $T_{\mathrm{mer}}(\eta) \le A(\alpha)\,[N^2((\alpha+1)\log N + \log(1/\eta))]^{1/(1-\alpha)}$, the lower bound attains the polynomial exponent but leaves open the $(\log N)^{1/(1-\alpha)}$ factor and the $\eta \to 0$ dependence; $b_0(\alpha)$ is not sharp.
+- **No `sorry`** and no non-standard axioms: `#print axioms` reports `[propext, Classical.choice, Quot.sound]` for both `question_2_4_sharp_asymptotic` and `question_2_4_sharp`.
 
 ## Build
 
@@ -29,7 +29,7 @@ The technical note rebuilds with `make paper` (two LuaLaTeX passes; `wade.cls`, 
 ## Layout
 
 - `CycleMergingSharpness/Lib/` — reusable finite-graph, analysis, and time-inhomogeneous Markov chain modules strictly needed for the lower bound (`AbelSummation`, `PowerSum`, `WeightedOccupation`, `TimeInhomogeneous`, `TotalVariation`, `Cycle`, and `DoubleBarbell*`).
-- `CycleMergingSharpness/P25_EJP1456/` — `Conjectures.lean` (statement of `Question_2_4_sharp`) and `LowerBound.lean` (proof of `question_2_4_sharp`).
+- `CycleMergingSharpness/P25_EJP1456/` — `Conjectures.lean` (statements of `Question_2_4_sharp` and supporting definitions) and `LowerBound.lean` (proofs of `question_2_4_sharp_asymptotic` and `question_2_4_sharp`).
 - `paper/` — pure LaTeX technical note (`main.tex` → `main.pdf`).
 - `scripts/double_barbell_dp.py` — standalone deterministic dynamic program (stdlib only) evolving `K_1 ... K_t` on `doubleBarbell N alpha` to check `T_mer(1/4)` scaling.
 
@@ -39,7 +39,7 @@ The technical note rebuilds with `make paper` (two LuaLaTeX passes; `wade.cls`, 
 python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 48 64 80 96
 ```
 
-At `alpha = 0.5` (predicted exponent `2/(1 - alpha) = 4.00`), this gives `T_mer(1/4) = 9121, 28559, 69738, 145071`, with `T_mer(1/4) / N^4` flat within `1%` (`0.001702`–`0.001718`, spread `0.93%`) and OLS log-log slope `3.9912`.
+At `alpha = 0.5` (predicted exponent `2/(1 - alpha) = 4.00`) over the sizes `N = 48, 64, 80, 96`, this gives `T_mer(1/4) = 9121, 28559, 69738, 145071`, with `T_mer(1/4) / N^4` flat within `1%` (`0.001702`–`0.001718`, spread `0.93%`) and OLS log-log slope `3.9912`. This is consistency evidence for the lower bound on the same double-barbell family only; it cannot detect a logarithmic factor.
 
 ## License
 
