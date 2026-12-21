@@ -1,0 +1,32 @@
+README.md
+  s_556d125f221cf4::t_887bcb0b6655d9 16
+  s_556d125f221cf4::t_a64520493db3eb 14-15
+  s_556d125f221cf4::t_f1f2a758c40463 32,42
+AGENTS.md
+  s_556d125f221cf4::t_125cb3b696cb27 12-15,18-25,28-29,91-95
+paper/main.tex
+  s_556d125f221cf4::t_5117c4b34adeae 70,74,80-81
+  s_556d125f221cf4::t_e0c7a0fcd45387 31,36,38,40-45,48-59,63
+CycleMergingSharpness/P25_EJP1456/LowerBound.lean
+  s_556d125f221cf4::t_6db7d9e30792c4 220-228
+  s_556d125f221cf4::t_77ee0679e09e02 310-414
+CycleMergingSharpness/P25_EJP1456/Conjectures.lean
+  s_556d125f221cf4::t_614f56a39a7bcb 35-40,50-59,63-70
+  s_556d125f221cf4::t_e6ad2f95e9c8af 90,98-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dae7e68d0c5862eb9d9180e2e4104f4847ff4b72",
+  "prompts": {},
+  "sessions": {
+    "s_556d125f221cf4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d65eaa349ffdweX4uAF4GtifMB",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
