@@ -56,18 +56,22 @@ This file only *states* the propositions. The main asymptotic theorem is
 $b_0(\alpha) = ((1-\alpha)/(32\cdot 96))^{1/(1-\alpha)}$ and
 $N_0(\alpha) = \max\{192, \lceil(192/(1-\alpha))^{1/\alpha}\rceil + 1\}$;
 `question_2_4_sharp` is the all-$N \ge 2$ corollary obtained by absorbing the
-small-$N$ branch into a smaller constant. Both are proved via the double-barbell
-construction and the excursion estimate; no axiom or `sorry` occurs in the proof.
+small-$N$ branch into a smaller constant. The paper-faithful normalization
+$c_t \ge 1$ with $\varphi(t) = 2t^\alpha$ is also machine-checked as
+`question_2_4_sharp_paper_normalization` via the scaling $c \mapsto 2c$ (which
+leaves the lazy laws and the merging event unchanged). These theorems are proved
+via the double-barbell construction and the excursion estimate; no axiom or
+`sorry` occurs in the proof.
 
 The precise claim established there, and the one a reader should cite: for the
 paper's chain, driven by $K_1, \dots, K_t$, the polynomial exponent
 $N^{2/(1-\alpha)}$ in Question 2.4 is *attained* at the fixed level
 $\eta = 1/4$, under the normalization repair keeping the paper's floor
 $c_t \ge 1$ with $\varphi(t) = 2t^\alpha$ (equivalently the Lean coordinates
-$c_t \ge 1/2$ with $\varphi(t) = t^\alpha$). It does not match the
-$(\log N)^{1/(1-\alpha)}$ factor of Theorem 1.8, does not establish the
-$\log(1/\eta)$ dependence of the printed display, and the constant $b(\alpha)$
-is not sharp.
+$c_t \ge 1/2$ with $\varphi(t) = t^\alpha$; both normalizations are formalized).
+It does not match the $(\log N)^{1/(1-\alpha)}$ factor of Theorem 1.8, does not
+establish the $\log(1/\eta)$ dependence of the printed display, and the constant
+$b(\alpha)$ is not sharp.
 
 The definitions are not merely stated: `CycleMergingSharpness.Lib.FinGraph.Cycle` proves that the lazy
 kernel has unit row sums (`lazyKernel_sum`), that the time-`t` laws are probability

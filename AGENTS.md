@@ -12,9 +12,10 @@ and the numerical check.
 - The main asymptotic theorem is
   `question_2_4_sharp_asymptotic` in
   `CycleMergingSharpness/P25_EJP1456/LowerBound.lean`; the all-`N ≥ 2` corollary is
-  `question_2_4_sharp : Question_2_4_sharp` in the same file. The proposition
-  `Question_2_4_sharp` is defined in `CycleMergingSharpness/P25_EJP1456/Conjectures.lean`,
-  which only *states* it.
+  `question_2_4_sharp : Question_2_4_sharp` in the same file, and the paper-faithful
+  normalization is machine-checked as `question_2_4_sharp_paper_normalization` via the
+  scaling `c ↦ 2c`. The proposition `Question_2_4_sharp` is defined in
+  `CycleMergingSharpness/P25_EJP1456/Conjectures.lean`, which only *states* it.
 - The result holds for the paper-faithful normalization we state: keep the paper's floor
   `c_t ≥ c_0 = 1` and repair the normalization to `φ(t) = 2t^α` for `t ≥ 1`; equivalently,
   in the Lean-internal coordinates one rescales all conductances by `1/2` and uses

@@ -412,4 +412,88 @@ theorem question_2_4_sharp_asymptotic (alpha : ℝ) (halpha0 : 0 < alpha)
     linarith
   exact tvDist_gt_quarter_of_pot hN12 (doubleBarbell N alpha) T delta hdelta h0 h1
 
+/-- Rescale every conductance in a family by a scalar `a`. -/
+@[expose] def scaleCond {N : ℕ} (a : ℝ) (c : CondFamily N) : CondFamily N :=
+  fun t x y => a * c t x y
+
+theorem mass_scaleCond {N : ℕ} [NeZero N] (a : ℝ) (c : CondFamily N) (t : ℕ)
+    (x : ZMod N) : mass (scaleCond a c) t x = a * mass c t x := by
+  unfold mass scaleCond
+  rw [Finset.mul_sum]
+
+theorem lazyKernel_scaleCond {N : ℕ} [NeZero N] {a : ℝ} (ha : a ≠ 0)
+    (c : CondFamily N) (t : ℕ) (x y : ZMod N) :
+    lazyKernel (scaleCond a c) t x y = lazyKernel c t x y := by
+  unfold lazyKernel
+  rw [mass_scaleCond a c t x]
+  have hval : scaleCond a c t x y = a * c t x y := rfl
+  rw [hval]
+  congr 1
+  field_simp [ha]
+
+theorem lawAt_scaleCond {N : ℕ} [NeZero N] {a : ℝ} (ha : a ≠ 0) (c : CondFamily N) :
+    lawAt (scaleCond a c) = lawAt c := by
+  have hfun : (fun s : ℕ => lazyKernel (scaleCond a c) (s + 1)) =
+      (fun s : ℕ => lazyKernel c (s + 1)) := by
+    funext s u v
+    exact lazyKernel_scaleCond ha c (s + 1) u v
+  unfold lawAt
+  rw [hfun]
+
+theorem mergesBy_scaleCond {N : ℕ} [NeZero N] {a : ℝ} (ha : a ≠ 0) (c : CondFamily N)
+    (t : ℕ) (x y : ZMod N) (eta : ℝ) :
+    MergesBy (scaleCond a c) t x y eta ↔ MergesBy c t x y eta := by
+  unfold MergesBy
+  rw [lawAt_scaleCond ha c]
+
+/-- **Paper-faithful normalization corollary.** Under the paper's edge floor `c_t ≥ 1`
+with `φ(t) = 2t^α` (the `c ↦ 2c` rescaling of `question_2_4_sharp_asymptotic`),
+the same asymptotic lower bound holds with explicit `N_0(α)` and `b_0(α)`, and the
+lazy laws and merging event are unchanged by the scaling. -/
+theorem question_2_4_sharp_paper_normalization (alpha : ℝ) (halpha0 : 0 < alpha)
+    (halpha1 : alpha < 1) :
+    0 < sharpConstantB alpha ∧
+      ∀ (N : ℕ) [NeZero N], sharpThresholdN alpha ≤ N →
+        ∃ c : CondFamily N,
+          Nonnegative c ∧ EdgeLowerBound c 1 ∧ Symmetric c ∧
+            EdgeSupported c ∧ Nondecreasing c ∧
+            (∀ t : ℕ, 1 ≤ t → (∀ x, mass c t x ≤ 2 * (t : ℝ) ^ alpha) ∧
+              ∃ x, mass c t x = 2 * (t : ℝ) ^ alpha) ∧
+            ∃ x y : ZMod N, ∀ t : ℕ,
+              (t : ℝ) < sharpConstantB alpha * (N : ℝ) ^ (2 / (1 - alpha)) →
+                ¬ MergesBy c t x y (1 / 4) := by
+  obtain ⟨hb, hmain⟩ := question_2_4_sharp_asymptotic alpha halpha0 halpha1
+  refine ⟨hb, fun N _ hN => ?_⟩
+  obtain ⟨c, hnn, hlow, hsym, hsupp, hnd, hgr, x, y, hsep⟩ := hmain N hN
+  refine ⟨scaleCond (2 : ℝ) c, ?_, ?_, ?_, ?_, ?_, ?_, x, y, fun t hT hmerge => ?_⟩
+  · intro t u v
+    exact mul_nonneg (by norm_num) (hnn t u v)
+  · intro t u v hadj
+    have hle := hlow t u v hadj
+    dsimp [scaleCond]
+    linarith
+  · intro t u v
+    dsimp [scaleCond]
+    rw [hsym t u v]
+  · intro t u v hne
+    apply hsupp t u v
+    intro hzero
+    apply hne
+    dsimp [scaleCond]
+    rw [hzero, mul_zero]
+  · intro t u v
+    dsimp [scaleCond]
+    exact mul_le_mul_of_nonneg_left (hnd t u v) (by norm_num)
+  · intro t ht
+    obtain ⟨hle, heq⟩ := hgr t ht
+    constructor
+    · intro u
+      rw [mass_scaleCond (2 : ℝ) c t u]
+      have := hle u
+      linarith
+    · obtain ⟨u, hu⟩ := heq
+      refine ⟨u, ?_⟩
+      rw [mass_scaleCond (2 : ℝ) c t u, hu]
+  · exact hsep t hT ((mergesBy_scaleCond (by norm_num : (2 : ℝ) ≠ 0) c t x y (1 / 4)).mp hmerge)
+
 end CycleMergingSharpness.P25_EJP1456
