@@ -85,6 +85,7 @@ T_{\mathrm{mer}}(\eta) &\le A(\alpha)\,\big[N^2\big((\alpha+1)\log N+\log(1/\eta
 At fixed $\eta$, this is an upper bound of order $N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}$. Our theorem fixes $\eta=1/4$ and proves the polynomial exponent $N^{2/(1-\alpha)}$ with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ above; the all-$N\ge2$ statement with the smaller constant $b(\alpha)=\min\{b_0(\alpha),N_0(\alpha)^{-2/(1-\alpha)}\}$ is a corollary that absorbs a small-$N$ branch. Thus our result attains the polynomial exponent at fixed $\eta=1/4$, but not the $(\log N)^{1/(1-\alpha)}$ factor of Theorem~1.8, which remains open; the $\eta\to0$ dependence is also not formalized, and $b_0(\alpha)$ is not sharp.
 
 \appendix
+\clearpage
 \section{Human-readable proof sketch}
 
 Let $m=\lfloor N/4\rfloor$, $m'=m-1$, $L=\lfloor m/2\rfloor$, and write $\mu_t^x=\mathcal{L}_{K_1\cdots K_t}(x)$ and $\mu_t^x(f)=\sum_u\mu_t^x(u)f(u)$. We work in the Lean coordinates ($c_t\ge1/2$); multiplying all conductances by $2$ changes neither $K_t$ nor the laws.
