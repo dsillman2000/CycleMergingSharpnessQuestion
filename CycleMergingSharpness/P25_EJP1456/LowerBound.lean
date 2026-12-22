@@ -20,12 +20,14 @@ open CycleMergingSharpness.Lib.FinGraph.Cycle
 open CycleMergingSharpness.Lib.Probability
 
 /-!
-# Towards the sharpness lower bound for the double barbell
+# Lower bound for Question 2.4 via the double-barbell family
 
-This file assembles the pieces of the attack on Question 2.4. The final estimate — that
-the drift bound is `< 1/4` at the time scale `b * N^(2/(1-alpha))` — is stated separately;
-everything here converts the potential estimates into a lower bound on the total
-variation distance between the laws started at the two endpoints.
+This file assembles the drift and occupation estimates into total-variation lower
+bounds for the chains started at `0` and `N / 2`: the asymptotic theorem with
+explicit constants (`question_2_4_sharp_asymptotic`), its all-`N ≥ 2` corollary
+(`question_2_4_sharp`), and the paper-normalization scaling corollary
+(`question_2_4_sharp_paper_normalization`). The `(log N)^(1/(1-α))` factor of the
+paper's upper bound and the `η → 0` dependence remain open.
 -/
 
 /-- The cut potential vanishes at the origin. -/
@@ -75,8 +77,8 @@ theorem tvDist_gt_quarter_of_pot {N : ℕ} [NeZero N] (hN : 12 ≤ N)
             neg_le_abs _
   linarith
 
-/-- Unified drift upper bound for `N ≥ 24`, `0 < α < 1`, `T < b * N ^ (2 / (1 - α))`,
-and `N ≥ max 192 (ceil ((192 / (1 - α)) ^ (1 / α)) + 1)`. -/
+/-- Unified drift upper bound for `N ≥ 192`, `0 < α < 1`, `T < b * N ^ (2 / (1 - α))`,
+and `(192 / (1 - α)) ^ (1 / α) ≤ N`. -/
 private theorem doubleBarbell_delta_lt_quarter {N : ℕ} (hN : 192 ≤ N)
     {alpha : ℝ} (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {b : ℝ} (hb0 : 0 < b) (hb_le : b ≤ ((1 - alpha) / (32 * 96)) ^ (1 / (1 - alpha)))

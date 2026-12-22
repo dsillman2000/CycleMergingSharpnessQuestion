@@ -39,7 +39,7 @@ For $\alpha \in (0,1)$, define
 b_0(\alpha) = \left(\frac{1-\alpha}{32\cdot 96}\right)^{1/(1-\alpha)},\qquad
 N_0(\alpha) = \max\left\{192,\ \left\lceil \left(\frac{192}{1-\alpha}\right)^{1/\alpha}\right\rceil + 1\right\}.
 \]
-For $N \ge N_0(\alpha)$, let $c_t$ be the symmetric nearest-neighbor conductance family on $\mathbb{Z}/N\mathbb{Z}$ whose two antipodal heavy arcs $[0,\lfloor N/4\rfloor)$ and $[\lfloor N/2\rfloor,3\lfloor N/4\rfloor)$ carry edge conductance $\max(1,t^\alpha)$; every other nearest-neighbor edge, namely one with at least one non-heavy endpoint (the boundary and light-path edges around the two arcs), carries conductance $1$. Write $\mathcal{L}_{K_1\cdots K_t}(x)$ for the law of the lazy chain started from $x$ after $t$ steps. Then $c_t(x,y) \ge 1$ on every nearest-neighbor edge and $\sup_x \pi_t(x) = 2t^\alpha$ for every $t \ge 1$.
+Write $m=\lfloor N/4\rfloor$ and $m_2=3m-\lfloor N/2\rfloor\in\{m-1,m\}$. For $N \ge N_0(\alpha)$, let $c_t$ be the symmetric nearest-neighbor conductance family on $\mathbb{Z}/N\mathbb{Z}$ whose two antipodal heavy arcs $[0,m)$ and $[\lfloor N/2\rfloor,3m)$ (of lengths $m$ and $m_2$) carry edge conductance $\max(1,t^\alpha)$; every other nearest-neighbor edge, namely one with at least one non-heavy endpoint (the boundary and light-path edges around the two arcs), carries conductance $1$. Write $\mathcal{L}_{K_1\cdots K_t}(x)$ for the law of the lazy chain started from $x$ after $t$ steps. Then $c_t(x,y) \ge 1$ on every nearest-neighbor edge and $\sup_x \pi_t(x) = 2t^\alpha$ for every $t \ge 1$.
 
 \begin{theorem}
 For every $\alpha \in (0,1)$ and every $N \ge N_0(\alpha)$, the double-barbell family above satisfies
@@ -76,10 +76,12 @@ In particular, since the paper's $T_{\mathrm{mer}}(1/4)$ is a maximum over start
 
 \textbf{Fixed threshold and the logarithmic factor.} Question~2.4's displayed bound places $(1+\log(1/\eta))$ outside the $1/(1-\alpha)$ power, whereas Theorem~1.8 (p.~4), with Example~2.3 and $\varphi(t)=t^\alpha$, gives
 \[
-T_{\mathrm{mer}}(\eta) \le A(\alpha)\,\big[N^2\big((\alpha+1)\log N+\log(1/\eta)\big)\big]^{1/(1-\alpha)}
-= A'(\alpha)\,N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}
+\begin{aligned}
+T_{\mathrm{mer}}(\eta) &\le A(\alpha)\,\big[N^2\big((\alpha+1)\log N+\log(1/\eta)\big)\big]^{1/(1-\alpha)}\\
+&\le A'(\alpha,\eta)\,N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}\qquad (N\ge2).
+\end{aligned}
 \]
-at fixed $\eta$. Our theorem fixes $\eta=1/4$ and proves the polynomial exponent $N^{2/(1-\alpha)}$ with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ above; the all-$N\ge2$ statement with the smaller constant $b(\alpha)=\min\{b_0(\alpha),N_0(\alpha)^{-2/(1-\alpha)}\}$ is a corollary that absorbs a small-$N$ branch. Thus our result attains the polynomial exponent at fixed $\eta=1/4$, but not the $(\log N)^{1/(1-\alpha)}$ factor of Theorem~1.8, which remains open; the $\eta\to0$ dependence is also not formalized, and $b_0(\alpha)$ is not sharp.
+at fixed $\eta$, i.e. an upper bound of order $N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}$. Our theorem fixes $\eta=1/4$ and proves the polynomial exponent $N^{2/(1-\alpha)}$ with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ above; the all-$N\ge2$ statement with the smaller constant $b(\alpha)=\min\{b_0(\alpha),N_0(\alpha)^{-2/(1-\alpha)}\}$ is a corollary that absorbs a small-$N$ branch. Thus our result attains the polynomial exponent at fixed $\eta=1/4$, but not the $(\log N)^{1/(1-\alpha)}$ factor of Theorem~1.8, which remains open; the $\eta\to0$ dependence is also not formalized, and $b_0(\alpha)$ is not sharp.
 
 \appendix
 \section{Human-readable proof sketch}
@@ -99,14 +101,14 @@ Since $f$ is affine on the interior of both bridges and constant on the interior
 \begin{equation}
 \mu_t^0(0)+\mu_t^0(m')\le 4m'(U_{t+1}-U_t)+\frac{2}{m'}. \label{eq:quad}
 \end{equation}
-Split the sum in \eqref{eq:cut} at $t=m$. On $[0,m)$ use $\mu_t^0(0)+\mu_t^0(m')\le1$ and $\sum_{t<T}1/(\mathrm{heavyWeight}(t+1,\alpha)+1)\le1+T^{1-\alpha}/(1-\alpha)$. On $[m,T)$, insert \eqref{eq:quad}, apply Abel summation (from \texttt{sum\_mul\_sub\_le}) for the nonincreasing weights $w_k=1/(\mathrm{heavyWeight}(m+k+1,\alpha)+1)$ with $U_{m+k}\in[0,1/4]$, and bound $w_0\le m^{-\alpha}$. This yields
+Split the sum in \eqref{eq:cut} at $t=m$. On $[0,m)$ use $\mu_t^0(0)+\mu_t^0(m')\le1$ and $\sum_{t<T}1/(\mathrm{heavyWeight}(t+1,\alpha)+1)\le1+T^{1-\alpha}/(1-\alpha)$. On $[m,T)$, insert \eqref{eq:quad}, apply Abel summation (from \texttt{sum\_mul\_sub\_le}) for the nonincreasing weights $w_k=1/(\mathrm{heavyWeight}(m+k+1,\alpha)+1)$ with $U_{m+k}\in[0,1/4]$, and bound $w_0\le m^{-\alpha}$. Indeed, with $u_k=U_{m+k}$, $B=1/4$, and $\phi_k=w_k(B-u_k)$, one has $w_k(u_{k+1}-u_k)\le\phi_k-\phi_{k+1}$, so the sum telescopes to at most $\phi_0\le Bw_0$. This yields
 \begin{equation}
 \sum_{t<T}\frac{\mu_t^0(0)+\mu_t^0(m')}{\mathrm{heavyWeight}(t+1,\alpha)+1}
 \le 1+\frac{m^{1-\alpha}}{1-\alpha}+m^{1-\alpha}+\frac{2}{m'}\left(1+\frac{T^{1-\alpha}}{1-\alpha}\right). \label{eq:occ}
 \end{equation}
 Hence $\mu_T^0(f)\le\delta_1$, where $\delta_1$ is $(2L)^{-1}$ times the right side of \eqref{eq:occ}.
 
-\noindent\textbf{Antipodal start.} For the chain started at $\lfloor N/2\rfloor$, use the mirrored cut potential (Lean's $\mathrm{antipodePot}=1-\mathrm{barbellPot}_2$) vanishing on $A'=[\lfloor N/2\rfloor,3m-1]$, and repeat the same estimates at the two endpoints of $A'$ with arc length $m_2=3m-\lfloor N/2\rfloor$ and $m_2'=m_2-1$. The drift signs are reversed in this mirror image, which is why the same occupation bound now yields a lower bound rather than an upper bound for $\mu_T^{\lfloor N/2\rfloor}(f)$. This gives $\mu_T^{\lfloor N/2\rfloor}(f)\ge1-\delta_2$, with $\delta_2$ the analogous expression using $m_2,m_2'$.
+\noindent\textbf{Antipodal start.} For the chain started at $\lfloor N/2\rfloor$, use the mirrored cut potential (Lean's $\mathrm{antipodePot}=1-\mathrm{barbellPot}_2$) vanishing on $A'=[\lfloor N/2\rfloor,3m-1]$, and repeat the same estimates at the two endpoints of $A'$ with arc length $m_2=3m-\lfloor N/2\rfloor$ and $m_2'=m_2-1$. Applying the same occupation bound to $\mathrm{antipodePot}=1-\mathrm{barbellPot}_2$ gives $\mu_T^{\lfloor N/2\rfloor}(1-\mathrm{barbellPot}_2)\le\delta_2$. Since $\mathrm{barbellPot}_2\le\mathrm{barbellPot}_N=f$, rearranging yields $1-\delta_2\le\mu_T^{\lfloor N/2\rfloor}(\mathrm{barbellPot}_2)\le\mu_T^{\lfloor N/2\rfloor}(f)$, with $\delta_2$ the analogous expression using $m_2,m_2'$.
 
 \noindent\textbf{Conclusion.} Since $0\le f\le1$,
 \[
@@ -119,7 +121,7 @@ $N\ge(192/(1-\alpha))^{1/\alpha}$, $b_0(\alpha)^{1-\alpha}=(1-\alpha)/(32\cdot96
 \[
 \frac6N+\frac{6N^{-\alpha}}{1-\alpha}+6N^{-\alpha}+\frac{96}{N^2}+\frac{96\,b_0(\alpha)^{1-\alpha}}{1-\alpha}.
 \]
-Each of the five terms is at most $1/32$ (using $N\ge192$ and $N^{-\alpha}\le(1-\alpha)/192$), so $\delta_1,\delta_2\le5/32<1/4$ and the total variation distance exceeds $1/4$. (In fact, for $0\le f\le1$ the sharper inequality $d_{\mathrm{TV}}\ge|\mu_T^{\lfloor N/2\rfloor}(f)-\mu_T^0(f)|$ gives $d_{\mathrm{TV}}\ge11/16$; the Lean development uses the nonsharp factor $2$ and states the weaker level $1/4$ for definiteness.) The constant estimate is formalized in the private lemma \texttt{doubleBarbell\_delta\_lt\_quarter}.
+Each of the five terms is at most $1/32$ (using $N\ge192$, $N^{-\alpha}\le(1-\alpha)/192$, and $1-\alpha<1$), so $\delta_1,\delta_2\le5/32<1/4$ and the total variation distance exceeds $1/4$. (In fact, for $0\le f\le1$ the sharper inequality $d_{\mathrm{TV}}\ge|\mu_T^{\lfloor N/2\rfloor}(f)-\mu_T^0(f)|$ gives $d_{\mathrm{TV}}\ge11/16$; the Lean development uses the nonsharp factor $2$ and states the weaker level $1/4$ for definiteness.) The constant estimate is formalized in the private lemma \texttt{doubleBarbell\_delta\_lt\_quarter}.
 
 \section{Dictionary, Lean audit, and numerical check}
 
@@ -142,16 +144,16 @@ To check the faithfulness of the formal statement, a reader only needs the state
 \medskip
 {\raggedright
 \noindent\textbf{Main declarations.} The paper-faithful normalization theorem is
-\codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L453}{question\_2\_4\_sharp\_paper\_normalization} (the scaling wrapper $c\mapsto2c$ applied to the internal-coordinate theorem
-\codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L331}{question\_2\_4\_sharp\_asymptotic}).
+\codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L455}{question\_2\_4\_sharp\_paper\_normalization} (the scaling wrapper $c\mapsto2c$ applied to the internal-coordinate theorem
+\codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L333}{question\_2\_4\_sharp\_asymptotic}).
 The all-$N\ge2$ corollary is
-\codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L229}{question\_2\_4\_sharp}, with proposition
+\codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L231}{question\_2\_4\_sharp}, with proposition
 \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/Conjectures.lean\#L108}{Question\_2\_4\_sharp} in \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/Conjectures.lean}{Conjectures.lean}; both theorems are proved in \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean}{LowerBound.lean}. Explicit constants are \texttt{sharpConstantB} ($b_0$) and \texttt{sharpThresholdN} ($N_0$). All three theorems depend only on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (verified with \texttt{\#print axioms}) and \texttt{lake build} succeeds. The scaling lemmas start at \texttt{scaleCond}; key supporting estimates are:\par}
 \begin{itemize}
   \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/Lib/FinGraph/DoubleBarbellOccupation.lean\#L83}{doubleBarbell\_boundary\_occupation\_le}: weighted boundary occupation from the quadratic arc potential;
   \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/Lib/Analysis/AbelSummation.lean\#L31}{sum\_mul\_sub\_le}: Abel summation estimate;
-  \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L52}{tvDist\_gt\_quarter\_of\_pot}: potential gap yields total-variation separation $>1/4$;
-  \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L80}{doubleBarbell\_delta\_lt\_quarter} (private lemma): weighted boundary occupation and escape estimate giving $\delta<1/4$.
+  \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L54}{tvDist\_gt\_quarter\_of\_pot}: potential gap yields total-variation separation $>1/4$;
+  \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L82}{doubleBarbell\_delta\_lt\_quarter} (private lemma): weighted boundary occupation and escape estimate giving $\delta<1/4$.
 \end{itemize}
 
 \noindent\textbf{Numerical consistency check.} To make the computation inspectable without opening the script: let $\mu_t,\nu_t$ be the laws started at $0$ and $\lfloor N/2\rfloor$, initialized as point masses; for $t=1,2,\dots$ set $\mu_t=\mu_{t-1}K_t$ and $\nu_t=\nu_{t-1}K_t$ by direct vector multiplication (no sampling), and stop at the first $t$ with $\frac12\sum_x|\mu_t(x)-\nu_t(x)|\le1/4$. This computes the pair merging time $T_{\mathrm{mer}}(0,\lfloor N/2\rfloor,1/4)$, a lower bound on the max-over-pairs $T_{\mathrm{mer}}(1/4)$, not the maximum itself. The \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/scripts/double_barbell_dp.py}{double\_barbell\_dp.py} script is a hand-transcribed stdlib-Python reimplementation (not extracted from Lean), about 170 lines, using double precision and self-checks on probability normalization, TV monotonicity, the conductance floor, and the mass identity. At $\alpha=1/2$, the script gives the following results.
