@@ -102,7 +102,7 @@ Since $f$ is affine on the interior of both bridges and constant on the interior
 \begin{equation}
 \mu_t^0(0)+\mu_t^0(m')\le 4m'(U_{t+1}-U_t)+\frac{2}{m'}. \label{eq:quad}
 \end{equation}
-Split the sum in \eqref{eq:cut} at $t=m$. On $[0,m)$ use $\mu_t^0(0)+\mu_t^0(m')\le1$ and $\sum_{t<T}1/(\mathrm{heavyWeight}(t+1,\alpha)+1)\le1+T^{1-\alpha}/(1-\alpha)$. On $[m,T)$, insert \eqref{eq:quad}, apply Abel summation (from \texttt{sum\_mul\_sub\_le}) for the nonincreasing weights $w_k=1/(\mathrm{heavyWeight}(m+k+1,\alpha)+1)$ with $U_{m+k}\in[0,1/4]$, and bound $w_0\le m^{-\alpha}$. Indeed, with $u_k=U_{m+k}$, $B=1/4$, and $\phi_k=w_k(B-u_k)$, one has $w_k(u_{k+1}-u_k)\le\phi_k-\phi_{k+1}$, so the sum telescopes to at most $\phi_0\le Bw_0$. This yields
+Split the sum in \eqref{eq:cut} at $t=m$. On $[0,m)$ use $\mu_t^0(0)+\mu_t^0(m')\le1$ and $\sum_{t<m}1/(\mathrm{heavyWeight}(t+1,\alpha)+1)\le1+m^{1-\alpha}/(1-\alpha)$. On $[m,T)$, insert \eqref{eq:quad}, apply Abel summation (from \texttt{sum\_mul\_sub\_le}) for the nonincreasing weights $w_k=1/(\mathrm{heavyWeight}(m+k+1,\alpha)+1)$ with $U_{m+k}\in[0,1/4]$, and bound $w_0\le m^{-\alpha}$. Indeed, with $u_k=U_{m+k}$, $B=1/4$, and $\phi_k=w_k(B-u_k)$, one has $w_k(u_{k+1}-u_k)\le\phi_k-\phi_{k+1}$, so the sum telescopes to at most $\phi_0\le Bw_0$. This yields
 \begin{equation}
 \sum_{t<T}\frac{\mu_t^0(0)+\mu_t^0(m')}{\mathrm{heavyWeight}(t+1,\alpha)+1}
 \le 1+\frac{m^{1-\alpha}}{1-\alpha}+m^{1-\alpha}+\frac{2}{m'}\left(1+\frac{T^{1-\alpha}}{1-\alpha}\right). \label{eq:occ}
