@@ -56,8 +56,8 @@ This file only *states* the propositions. The main asymptotic theorem is
 $b_0(\alpha) = ((1-\alpha)/(32\cdot 96))^{1/(1-\alpha)}$ and
 $N_0(\alpha) = \max\{192, \lceil(192/(1-\alpha))^{1/\alpha}\rceil + 1\}$;
 `question_2_4_sharp` is the all-$N \ge 2$ corollary obtained by absorbing the
-small-$N$ branch into a smaller constant. The paper-faithful normalization
-$c_t \ge 1$ with $\varphi(t) = 2t^\alpha$ is also machine-checked as
+small-$N$ branch into a smaller constant. The unit-floor normalization with
+$c_t \ge 1$ and $\varphi(t) = 2t^\alpha$ is also machine-checked as
 `question_2_4_sharp_paper_normalization` via the scaling $c \mapsto 2c$ (which
 leaves the lazy laws and the merging event unchanged). These theorems are proved
 via the double-barbell construction and the excursion estimate; no axiom or

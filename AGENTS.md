@@ -12,11 +12,11 @@ and the numerical check.
 - The main asymptotic theorem is
   `question_2_4_sharp_asymptotic` in
   `CycleMergingSharpness/P25_EJP1456/LowerBound.lean`; the all-`N ≥ 2` corollary is
-  `question_2_4_sharp : Question_2_4_sharp` in the same file, and the paper-faithful
+  `question_2_4_sharp : Question_2_4_sharp` in the same file, and the unit-floor
   normalization is machine-checked as `question_2_4_sharp_paper_normalization` via the
   scaling `c ↦ 2c`. The proposition `Question_2_4_sharp` is defined in
   `CycleMergingSharpness/P25_EJP1456/Conjectures.lean`, which only *states* it.
-- The result holds for the paper-faithful normalization we state: keep the paper's floor
+- The result holds for the unit-floor normalization we state: keep the paper's floor
   `c_t ≥ c_0 = 1` and repair the normalization to `φ(t) = 2t^α` for `t ≥ 1`; equivalently,
   in the Lean-internal coordinates one rescales all conductances by `1/2` and uses
   `c_t ≥ 1/2` with `sup_x π_t(x) = t^α`. It works at the fixed threshold `η = 1/4`, with
@@ -90,7 +90,7 @@ than no claim at all.
   `Conjectures.lean`, `LowerBound.lean` and `Lib/FinGraph/DoubleBarbell.lean`. When you
   edit one of those files above a linked declaration, update every affected `#L...`
   number, then run `make paper` and check the links in `paper/main.pdf`.
-- Keep the note's scope language identical to `Conjectures.lean`: paper-faithful floor
+- Keep the note's scope language identical to `Conjectures.lean`: unit-floor normalization
   `c_t ≥ 1` with `φ(t) = 2t^α` (Lean-internal `c_t ≥ 1/2`, `φ(t) = t^α`), fixed
   `η = 1/4`, polynomial exponent only, explicit `N_0(α)`/`b_0(α)` with all-`N ≥ 2`
   corollary, `b(α)` not sharp, `(log N)^{1/(1-α)}` factor of Theorem 1.8 and printed
