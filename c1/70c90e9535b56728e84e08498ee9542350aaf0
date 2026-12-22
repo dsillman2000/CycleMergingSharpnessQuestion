@@ -1,0 +1,19 @@
+paper/main.tex
+  s_556d125f221cf4::t_1386c149b7abd0 67,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c170c90e9535b56728e84e08498ee9542350aaf0",
+  "prompts": {},
+  "sessions": {
+    "s_556d125f221cf4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d65eaa349ffdweX4uAF4GtifMB",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
