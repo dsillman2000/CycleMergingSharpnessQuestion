@@ -1,0 +1,26 @@
+CycleMergingSharpness/P25_EJP1456/LowerBound.lean
+  s_556d125f221cf4::t_cdc7de9a883aa6 23,25-30,80-81
+paper/main.tex
+  s_556d125f221cf4::t_154170edef0bf1 79-82
+  s_556d125f221cf4::t_36f7198c8c0950 84,104,111,124
+  s_556d125f221cf4::t_ee05aaedf2e184 147-148,150,155-156
+  s_556d125f221cf4::t_d73159f3bab82a 42
+CycleMergingSharpness/Lib/FinGraph/DoubleBarbell.lean
+  s_556d125f221cf4::t_7566e51880485e 15,17-21,27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5c88bb7c6c6968c97e2d16f1d6d6408f62a7e2b",
+  "prompts": {},
+  "sessions": {
+    "s_556d125f221cf4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d65eaa349ffdweX4uAF4GtifMB",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
