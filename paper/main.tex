@@ -64,7 +64,7 @@ In particular, since the paper's $T_{\mathrm{mer}}(1/4)$ is a maximum over start
 \begin{enumerate}
   \item Is the paper-faithful normalization $c_t\ge c_0=1$ with $\varphi(t)=\sup_x\pi_t(x)=2t^\alpha$ (equivalently, after rescaling, $c_t\ge1/2$ with $\varphi(t)=t^\alpha$) the intended setting of Question~2.4?
   \item Is the intended sharp rate of Question~2.4 the polynomial exponent $N^{2/(1-\alpha)}$ alone, or the stronger bound $N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}$ that appears in Theorem~1.8 at fixed $\eta$? (The printed display of Question~2.4 contains no $\log N$ factor, while Theorem~1.8's upper bound does.)
-  \item Would a lower bound $T_{\mathrm{mer}}(1/4) \ge b\,N^{2/(1-\alpha)}$ count as the intended answer to Question~2.4, or is the $\eta$-dependence required?
+  \item Would a lower bound $T_{\mathrm{mer}}(1/4) \ge b\,N^{2/(1-\alpha)}$ count as the intended answer to Question~2.4, or is the $\eta$-dependence required---and if so, should the $(1+\log(1/\eta))$ factor sit outside the $1/(1-\alpha)$ power as printed or enter the bracket as in Theorem~1.8?
 \end{enumerate}
 
 \noindent A two-line reply answering these three questions would be very helpful. We do not intend to publish or claim anything about Question~2.4 without Dr.\ Moumeni's view, and we are happy to credit the paper, share the repository, or stop here if that is preferable.
@@ -82,7 +82,7 @@ T_{\mathrm{mer}}(\eta) &\le A(\alpha)\,\big[N^2\big((\alpha+1)\log N+\log(1/\eta
 &\le A'(\alpha,\eta)\,N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}\qquad (N\ge2).
 \end{aligned}
 \]
-at fixed $\eta$, i.e. an upper bound of order $N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}$. Our theorem fixes $\eta=1/4$ and proves the polynomial exponent $N^{2/(1-\alpha)}$ with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ above; the all-$N\ge2$ statement with the smaller constant $b(\alpha)=\min\{b_0(\alpha),N_0(\alpha)^{-2/(1-\alpha)}\}$ is a corollary that absorbs a small-$N$ branch. Thus our result attains the polynomial exponent at fixed $\eta=1/4$, but not the $(\log N)^{1/(1-\alpha)}$ factor of Theorem~1.8, which remains open; the $\eta\to0$ dependence is also not formalized, and $b_0(\alpha)$ is not sharp.
+At fixed $\eta$, this is an upper bound of order $N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}$. Our theorem fixes $\eta=1/4$ and proves the polynomial exponent $N^{2/(1-\alpha)}$ with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ above; the all-$N\ge2$ statement with the smaller constant $b(\alpha)=\min\{b_0(\alpha),N_0(\alpha)^{-2/(1-\alpha)}\}$ is a corollary that absorbs a small-$N$ branch. Thus our result attains the polynomial exponent at fixed $\eta=1/4$, but not the $(\log N)^{1/(1-\alpha)}$ factor of Theorem~1.8, which remains open; the $\eta\to0$ dependence is also not formalized, and $b_0(\alpha)$ is not sharp.
 
 \appendix
 \section{Human-readable proof sketch}
