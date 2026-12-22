@@ -1,0 +1,45 @@
+% Vector TikZ schematic of the double-barbell conductance family on Z/NZ.
+% Included directly in paper/main.tex so typography matches Source Serif 4 / STIX Two Math.
+% Legend uses paper-faithful weights (c_t >= 1, phi(t) = 2 t^alpha); Lean coordinates rescale both by 1/2.
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\small}]
+  \def\R{2.05}
+  % Base light cycle (conductance 1)
+  \draw[line width=0.9pt, color=black!45] (0,0) circle (\R);
+
+  % Heavy arcs (conductance max(1, t^alpha)):
+  % A  = [0, m)            from 90 deg (x = 0) clockwise to 22.5 deg (x = m - 1)
+  % A' = [floor(N/2), 3m)  from 270 deg (y = floor(N/2)) clockwise to 202.5 deg (3m - 1)
+  \draw[line width=2.8pt, line cap=round, color=black] (90:\R) arc (90:22.5:\R);
+  \draw[line width=2.8pt, line cap=round, color=black] (270:\R) arc (270:202.5:\R);
+
+  % Interior schematic vertices (16 evenly spaced points on the cycle)
+  \foreach \ang in {67.5, 45, 0, -22.5, -45, -67.5, 247.5, 225, 180, 157.5, 135, 112.5} {
+    \fill[black!75] (\ang:\R) circle (1.6pt);
+  }
+
+  % Starting endpoints (filled): 0 and floor(N/2)
+  \fill[black] (90:\R) circle (3.2pt);
+  \fill[black] (270:\R) circle (3.2pt);
+
+  % Closing endpoints of heavy arcs (hollow): m - 1 and 3m - 1
+  \filldraw[fill=white, draw=black, line width=1.1pt] (22.5:\R) circle (3.1pt);
+  \filldraw[fill=white, draw=black, line width=1.1pt] (202.5:\R) circle (3.1pt);
+
+  % Endpoint labels matching Theorem 1 and Appendix A
+  \node[above=5pt] at (90:\R) {$0$};
+  \node[right=6pt] at (22.5:\R) {$m-1$};
+  \node[below=5pt] at (270:\R) {$\lfloor N/2\rfloor$};
+  \node[left=6pt] at (202.5:\R) {$3m-1$};
+
+  % Heavy arc labels
+  \node at (56.25:{\R+0.42}) {$A$};
+  \node at (236.25:{\R+0.45}) {$A'$};
+
+  % Interior legend (paper-faithful normalization)
+  \begin{scope}[shift={(-1.05, 0)}]
+    \draw[line width=2.8pt, line cap=round, color=black] (0, 0.28) -- (0.72, 0.28);
+    \node[right] at (0.85, 0.28) {$\max(1,t^\alpha)$};
+    \draw[line width=0.9pt, color=black!45] (0, -0.24) -- (0.72, -0.24);
+    \node[right] at (0.85, -0.24) {$1$};
+  \end{scope}
+\end{tikzpicture}
