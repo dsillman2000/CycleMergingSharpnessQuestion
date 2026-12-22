@@ -18,7 +18,7 @@
 \setlength{\emergencystretch}{2.5em}
 
 \title{Technical Note on Question 2.4 of\\ \emph{Quantitative Merging for Time Inhomogeneous Markov Chains}}
-\author{David Sillman\\[2pt]{\small Independent researcher $\cdot$ \href{https://www.dsillman.com}{www.dsillman.com}}\\[1pt]{\small This formalization and note were prepared with AI assistance.}}
+\author{David Sillman\\[2pt]{\small Independent researcher $\cdot$ \href{https://www.dsillman.com}{www.dsillman.com}}\\[1pt]{\small This work was carried out with AI assistance; see Appendix~\ref{app:audit}.}}
 
 \begin{document}
 \maketitle
@@ -29,7 +29,7 @@
 \noindent\textbf{Date:} 21 December 2026
 
 \vspace{0.6em}
-We report a formalized Lean~4 lower bound for Question~2.4 (p.~12) of the paper. For every $\alpha \in (0,1)$, an explicit double-barbell conductance family on the cycle $\mathbb{Z}/N\mathbb{Z}$ keeps the lazy walk $K_1 \cdots K_t$ unmerged past total variation $1/4$ until time $b_0(\alpha)\,N^{2/(1-\alpha)}$, with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ below. This attains the polynomial exponent $N^{2/(1-\alpha)}$ in Theorem~1.8 at the fixed threshold $\eta=1/4$. The proof is formalized in Lean~4 without \texttt{sorry} or non-standard axioms; the repository is at \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}. The formal development and this note were produced by David Sillman with several LLM assistants (Claude, Gemini, DeepSeek); the proof is checked by the Lean kernel, not by the models, and any error in the exposition is ours.
+We report a formalized Lean~4 lower bound for Question~2.4 (p.~12) of the paper. For every $\alpha \in (0,1)$, an explicit double-barbell conductance family on the cycle $\mathbb{Z}/N\mathbb{Z}$ keeps the lazy walk $K_1 \cdots K_t$ unmerged past total variation $1/4$ until time $b_0(\alpha)\,N^{2/(1-\alpha)}$, with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ below. This attains the polynomial exponent $N^{2/(1-\alpha)}$ in Theorem~1.8 at the fixed threshold $\eta=1/4$. The proof is formalized in Lean~4 without \texttt{sorry} or non-standard axioms; the repository is at \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}. This work was carried out with AI assistance; see the disclosure in Appendix~\ref{app:audit}.
 
 We thank Dr.\ Moumeni for a stimulating paper; Question~2.4 interested us because the non-decreasing environment allows the conductance scale to grow like $t^\alpha$ while a clean polynomial merging-time exponent remains in question. At $t=1$ the printed conditions $c_t \ge c_0 = 1$ and $\varphi(t)=t^\alpha$ cannot both hold (a cycle vertex has mass $\pi_1(x)\ge 2$); we read this as a convention slip and use $\varphi(t)=2t^\alpha$, equivalently the Lean-internal rescaling $c_t\ge1/2$ with $\varphi(t)=t^\alpha$. Please tell us if you intended something else. Our lower bound does not match the $(\log N)^{1/(1-\alpha)}$ factor in Theorem~1.8 and does not formalize the $\eta \to 0$ dependence of the printed display; the constant $b_0(\alpha)$ is not sharp. This note reports a proved lower bound under a repaired normalization, not a claim of a complete answer to Question~2.4 as printed. We close with three concrete questions for Dr.\ Moumeni.
 
@@ -124,7 +124,7 @@ $N\ge(192/(1-\alpha))^{1/\alpha}$, $b_0(\alpha)^{1-\alpha}=(1-\alpha)/(32\cdot96
 \]
 Each of the five terms is at most $1/32$ (using $N\ge192$, $N^{-\alpha}\le(1-\alpha)/192$, and $1-\alpha<1$), so $\delta_1,\delta_2\le5/32<1/4$ and the total variation distance exceeds $1/4$. (In fact, for $0\le f\le1$ the sharper inequality $d_{\mathrm{TV}}\ge|\mu_T^{\lfloor N/2\rfloor}(f)-\mu_T^0(f)|$ gives $d_{\mathrm{TV}}\ge11/16$; the Lean development uses the nonsharp factor $2$ and states the weaker level $1/4$ for definiteness.) The constant estimate is formalized in the private lemma \texttt{doubleBarbell\_delta\_lt\_quarter}.
 
-\section{Dictionary, Lean audit, and numerical check}
+\section{Dictionary, Lean audit, and numerical check}\label{app:audit}
 
 \noindent\textbf{Paper-to-formal dictionary.}
 \begin{center}
@@ -171,5 +171,8 @@ $N$ & $T_{\mathrm{mer}}(0,\lfloor N/2\rfloor,1/4)$ & $T/N^4$ \\
 \end{tabular}
 \end{center}
 Over $N=48,64,80,96$, the OLS log-log slope is $3.9912$ against the lower-bound exponent $4.00$ and the prefactor spread is $0.93\%$. Note that $N=48$--$96$ lies far below $N_0(1/2)=147457$, and the observed prefactor ($\approx1.7\times10^{-3}$) is about $6.5\times10^4$ times the formal $b_0(1/2)\approx2.65\times10^{-8}$: the computation checks the exponent trend for this family, not the formal constants. It is a single-parameter consistency check, not a proof; the flat prefactor argues against a large logarithmic correction on this family and range, but it does not determine the asymptotic rate. The CI check is a regression guard around the observed slope/spread window, not a hypothesis test.
+
+\paragraph{AI authorship disclosure.}
+AI assistance was used for the literature review (Gemini AI Chat, Academia Co-Scientist AI) and for formalization, adversarial review, and preparation of this note (Anomaly OpenCode and Google Antigravity; DeepSeek V4.1 Flash, Claude Sonnet 5.5, Gemini 4). The proof is checked by the Lean kernel, not by the models; the mathematical content and its verification remain the author's responsibility.
 
 \end{document}
