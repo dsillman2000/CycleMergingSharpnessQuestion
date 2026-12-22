@@ -23,14 +23,14 @@ jobs:
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
 
   python-numerical-check:
-    name: Python numerical check
+    name: Python numerical regression guard
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Run double-barbell DP exponent check
+      - name: Run double-barbell DP regression guard
         run: |
           python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 48 64 80 96 | tee dp.out
           python3 -c '
@@ -40,10 +40,10 @@ jobs:
           assert m, "Missing slope line"
           slope = float(m.group(1))
           assert 3.95 < slope < 4.05, f"Unexpected slope: {slope}"
-          ms = re.search(r"Prefactor T_mer / N\^pred spread:\s*([0-9.]+)", txt)
+          ms = re.search(r"Prefactor T_pair / N\^exp spread:\s*([0-9.]+)", txt)
           assert ms, "Missing prefactor spread line"
           spread = float(ms.group(1))
           assert spread < 0.02, f"Unexpected prefactor spread: {spread}"
-          print(f"Verified slope={slope:.4f} within (3.95, 4.05) and spread={100*spread:.2f}% < 2%")
+          print(f"Regression guard passed: slope={slope:.4f} in (3.95, 4.05) and spread={100*spread:.2f}% < 2%")
           '
           rm -f dp.out

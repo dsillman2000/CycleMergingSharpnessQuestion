@@ -31,7 +31,7 @@ The technical note rebuilds with `make paper` (two LuaLaTeX passes; `wade.cls`, 
 - `CycleMergingSharpness/Lib/` — reusable finite-graph, analysis, and time-inhomogeneous Markov chain modules strictly needed for the lower bound (`AbelSummation`, `PowerSum`, `WeightedOccupation`, `TimeInhomogeneous`, `TotalVariation`, `Cycle`, and `DoubleBarbell*`).
 - `CycleMergingSharpness/P25_EJP1456/` — `Conjectures.lean` (statements of `Question_2_4_sharp` and supporting definitions) and `LowerBound.lean` (proofs of `question_2_4_sharp_asymptotic`, `question_2_4_sharp`, and `question_2_4_sharp_paper_normalization`).
 - `paper/` — pure LaTeX technical note (`main.tex` → `main.pdf`).
-- `scripts/double_barbell_dp.py` — standalone deterministic dynamic program (stdlib only) evolving `K_1 ... K_t` on `doubleBarbell N alpha` to check `T_mer(1/4)` scaling.
+- `scripts/double_barbell_dp.py` — standalone deterministic hand-transcribed Python check (stdlib only, not extracted from Lean) evolving `K_1 ... K_t` on `doubleBarbell N alpha` from starts `0` and `⌊N/2⌋` to compute the pair merging time `T_mer(0,⌊N/2⌋,1/4)`. It includes self-checks on normalization, TV monotonicity, the conductance floor, and the mass identity; it is a consistency/regression check, not a proof.
 
 ## Numerical check
 
@@ -39,7 +39,7 @@ The technical note rebuilds with `make paper` (two LuaLaTeX passes; `wade.cls`, 
 python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 48 64 80 96
 ```
 
-At `alpha = 0.5` (predicted exponent `2/(1 - alpha) = 4.00`) over the sizes `N = 48, 64, 80, 96`, this gives `T_mer(1/4) = 9121, 28559, 69738, 145071`, with `T_mer(1/4) / N^4` flat within `1%` (`0.001702`–`0.001718`, spread `0.93%`) and OLS log-log slope `3.9912`. This is consistency evidence for the lower bound on the same double-barbell family only: the `0.93%` prefactor flatness over `48`–`96` is evidence against a `(log N)^2` prefactor on this family and range, but not a proof of the asymptotic rate.
+At `alpha = 0.5` over the sizes `N = 48, 64, 80, 96`, this gives pair merging times `T_mer(0, floor(N/2), 1/4) = 9121, 28559, 69738, 145071` (a lower bound on the paper's max-over-pairs `T_mer(1/4)`), with `T_pair(0, floor(N/2)) / N^4` flat within `1%` (`0.001702`–`0.001718`, spread `0.93%`) and OLS log-log slope `3.9912` against the lower-bound exponent `4.00`. This is consistency evidence for the exponent trend on the same double-barbell family only: `N = 48..96` is far below `N_0(1/2) = 147457`, and the observed prefactor (~`1.7e-3`) is about `6.5e4` times the formal `b_0(1/2) ≈ 2.65e-8`. The flat prefactor argues against a large logarithmic correction on this family and range, but it is not a determination of the asymptotic rate or of the formal constants; the CI check is a regression guard around the observed slope/spread window, not a hypothesis test.
 
 ## License
 

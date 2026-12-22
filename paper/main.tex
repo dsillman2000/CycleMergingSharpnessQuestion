@@ -1,5 +1,6 @@
 \documentclass[11pt]{wade}
 \usepackage{amsmath,amsthm}
+\usepackage{array}
 \usepackage{fontspec}
 \usepackage{unicode-math}
 \setmainfont{Source Serif 4}[Path=fonts/, UprightFont=SourceSerif4-Regular.ttf, ItalicFont=SourceSerif4-Italic.ttf, BoldFont=SourceSerif4-Semibold.ttf, BoldItalicFont=SourceSerif4-SemiboldItalic.ttf]
@@ -13,7 +14,7 @@
 \fancypagestyle{hf-general}{\fancyhf{}\fancyfoot[C]{\thepage}}
 \fancypagestyle{hf-first}{\fancyhf{}\fancyfoot[C]{\thepage}}
 \makeatletter\def\@date{}\makeatother
-\setlength{\emergencystretch}{1.5em}
+\setlength{\emergencystretch}{2.5em}
 
 \title{Technical Note on Question 2.4 of\\ \emph{Quantitative Merging for Time Inhomogeneous Markov Chains}}
 \author{David Sillman\\[2pt]{\small Independent researcher $\cdot$ \href{https://www.dsillman.com}{www.dsillman.com}}\\[1pt]{\small This formalization and note were prepared with AI assistance.}}
@@ -27,9 +28,9 @@
 \noindent\textbf{Date:} 21 December 2026
 
 \vspace{0.6em}
-We report a machine-checked lower bound for Question~2.4 (p.~12) of the paper. For every $\alpha \in (0,1)$, an explicit double-barbell conductance family on the cycle $\mathbb{Z}/N\mathbb{Z}$ keeps the lazy walk $K_1 \cdots K_t$ unmerged past total variation $1/4$ until time $b_0(\alpha)\,N^{2/(1-\alpha)}$, with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ below. This attains the polynomial exponent $N^{2/(1-\alpha)}$ in Theorem~1.8 at the fixed threshold $\eta=1/4$. The proof is formalized in Lean~4 without \texttt{sorry} or non-standard axioms; the repository is at \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}.
+We report a formalized Lean~4 lower bound for Question~2.4 (p.~12) of the paper. For every $\alpha \in (0,1)$, an explicit double-barbell conductance family on the cycle $\mathbb{Z}/N\mathbb{Z}$ keeps the lazy walk $K_1 \cdots K_t$ unmerged past total variation $1/4$ until time $b_0(\alpha)\,N^{2/(1-\alpha)}$, with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ below. This attains the polynomial exponent $N^{2/(1-\alpha)}$ in Theorem~1.8 at the fixed threshold $\eta=1/4$. The proof is formalized in Lean~4 without \texttt{sorry} or non-standard axioms; the repository is at \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}. The formal development and this note were produced by David Sillman with several LLM assistants (Claude, Gemini, DeepSeek); the proof is checked by the Lean kernel, not by the models, and any error in the exposition is ours.
 
-The printed normalization at $t=1$ requires one repair: keeping the paper's nearest-neighbor edge floor $c_t \ge c_0 = 1$, we set $\varphi(t)=\sup_x \pi_t(x)=2t^\alpha$ for $t \ge 1$. Equivalently, after rescaling all conductances by $1/2$, the internal coordinates used by the Lean theorem are $c_t \ge 1/2$ with $\varphi(t)=t^\alpha$; both normalizations are machine-checked. Our lower bound does not match the $(\log N)^{1/(1-\alpha)}$ factor in Theorem~1.8 and does not formalize the $\eta \to 0$ dependence of the printed display; the constant $b_0(\alpha)$ is not sharp. This note reports a proved lower bound under a repaired normalization, not a claim to have resolved Question~2.4 as printed. We close with three concrete questions for Dr.\ Moumeni.
+We thank Dr.\ Moumeni for a stimulating paper; Question~2.4 interested us because the non-decreasing environment allows the conductance scale to grow like $t^\alpha$ while a clean polynomial merging-time exponent remains in question. At $t=1$ the printed conditions $c_t \ge c_0 = 1$ and $\varphi(t)=t^\alpha$ cannot both hold (a cycle vertex has mass $\pi_1(x)\ge 2$); we read this as a convention slip and use $\varphi(t)=2t^\alpha$, equivalently the Lean-internal rescaling $c_t\ge1/2$ with $\varphi(t)=t^\alpha$. Please tell us if you intended something else. Our lower bound does not match the $(\log N)^{1/(1-\alpha)}$ factor in Theorem~1.8 and does not formalize the $\eta \to 0$ dependence of the printed display; the constant $b_0(\alpha)$ is not sharp. This note reports a proved lower bound under a repaired normalization, not a claim of a complete answer to Question~2.4 as printed. We close with three concrete questions for Dr.\ Moumeni.
 
 \section{The result}
 
@@ -49,7 +50,7 @@ d_{\mathrm{TV}}\!\left(\mathcal{L}_{K_1\cdots K_t}(0),\,\mathcal{L}_{K_1\cdots K
 In particular, since the paper's $T_{\mathrm{mer}}(1/4)$ is a maximum over starting pairs (and the $t=0$ separation is immediate), $T_{\mathrm{mer}}(1/4) \ge b_0(\alpha)\,N^{2/(1-\alpha)}$.
 \end{theorem}
 
-\noindent\textbf{Proof idea.} The two heavy arcs mix internally on the time scale $O(N^2)$. To move from one arc to the other, the walk must exit through a light edge: at time $s$ a boundary visit has probability $\asymp (s^\alpha+1)^{-1}$ of taking the light edge, and the probability of then crossing the light path before returning is $\asymp 1/N$ (gambler's ruin). A quadratic arc potential together with Abel summation bounds the weighted boundary occupation by $O(N^{1-\alpha}+T^{1-\alpha}/N)$; dividing by the arc scale $L\asymp N$ gives escape probability $O(N^{-\alpha}+T^{1-\alpha}/N^2)$. The second term is below $1/4$ iff $T\lesssim N^{2/(1-\alpha)}$; the first is the reason for the threshold $N\ge N_0(\alpha)$.
+\noindent\textbf{Proof idea.} The two heavy arcs mix internally on the time scale $O(N^2)$. To move from one arc to the other, the walk must exit through a light edge: at time $s$ a boundary visit has probability $\asymp (s^\alpha+1)^{-1}$ of taking the light edge, and the probability of then crossing the light path before returning is $\asymp 1/N$ (gambler's ruin). A quadratic arc potential together with Abel summation bounds the weighted boundary occupation by $O(N^{1-\alpha}+T^{1-\alpha}/N)$; dividing by the arc scale $L\asymp N$ gives escape probability $O(N^{-\alpha}+T^{1-\alpha}/N^2)$. The second term is below $1/4$ iff $T\lesssim N^{2/(1-\alpha)}$; the first is the reason for the threshold $N\ge N_0(\alpha)$. A self-contained derivation with explicit constants is in Appendix~A.
 
 \begin{figure}[ht]
 \centering
@@ -57,9 +58,21 @@ In particular, since the paper's $T_{\mathrm{mer}}(1/4)$ is a maximum over start
 \caption{The double-barbell family: two antipodal heavy arcs joined by two light paths; in the paper-faithful normalization heavy edges carry conductance $\max(1,t^\alpha)$ and light edges carry conductance $1$.}
 \end{figure}
 
+\section{Questions for feedback}
+
+\begin{enumerate}
+  \item Is the paper-faithful normalization $c_t\ge c_0=1$ with $\varphi(t)=\sup_x\pi_t(x)=2t^\alpha$ (equivalently, after rescaling, $c_t\ge1/2$ with $\varphi(t)=t^\alpha$) the intended setting of Question~2.4?
+  \item Is the intended sharp rate of Question~2.4 the polynomial exponent $N^{2/(1-\alpha)}$ alone, or the stronger bound $N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}$ that appears in Theorem~1.8 at fixed $\eta$? (The printed display of Question~2.4 contains no $\log N$ factor, while Theorem~1.8's upper bound does.)
+  \item Would a lower bound $T_{\mathrm{mer}}(1/4) \ge b\,N^{2/(1-\alpha)}$ count as the intended answer to Question~2.4, or is the $\eta$-dependence required?
+\end{enumerate}
+
+\noindent A two-line reply answering these three questions would be very helpful. We do not intend to publish or claim anything about Question~2.4 without Dr.\ Moumeni's view, and we are happy to credit the paper, share the repository, or stop here if that is preferable.
+
 \section{Normalization and scope}
 
-\textbf{Normalization at \texorpdfstring{$t=1$}{t=1}.} In Examples~2.1 and~2.3 (pp.~10 and~12), the edge conductances start at $c_0(x,y)=1$ on nearest-neighbor edges, while Question~2.4 asks for $\varphi(t)=\sup_x\pi_t(x)=t^\alpha$ for $t\ge1$. On the cycle $\mathbb{Z}/N\mathbb{Z}$ ($N\ge3$), every vertex has degree~$2$, so $c_t\ge c_0=1$ forces $\pi_1(x)\ge2>1^\alpha=1$, making the two conditions incompatible at $t=1$. Our repair keeps the paper's floor $c_t\ge c_0=1$ and sets $\varphi(t)=2t^\alpha$, which gives $\pi_1(x)\ge2=2\cdot1^\alpha$; equivalently, after rescaling all conductances by $1/2$, the Lean theorem uses $c_t\ge1/2$ with $\varphi(t)=t^\alpha$. Both the lazy kernels $K_t=\frac12(I+P_t)$ and $T_{\mathrm{mer}}(\eta)$ are invariant under this rescaling, and both normalizations are machine-checked (see the appendix). This follows the spirit of the Remark after Definition~1.6, which allows rescaling $\pi_t$ by a non-decreasing $a_t$ to obtain another non-decreasing environment; the caveat is that in Example~2.3, $\varphi$ is defined from the conductance masses, so the factor $2$ changes $\varphi$ to $2t^\alpha$ but leaves the lazy kernels $K_t$ unchanged. The floor cannot simply be dropped: zero-conductance edges disconnect the cycle, $T_{\mathrm{mer}}$ becomes infinite, and the claimed lower bound would hold vacuously.
+\textbf{Normalization at \texorpdfstring{$t=1$}{t=1}.} In Examples~2.1 and~2.3 (pp.~10 and~12), the edge conductances start at $c_0(x,y)=1$ on nearest-neighbor edges, while Question~2.4 asks for $\varphi(t)=\sup_x\pi_t(x)=t^\alpha$ for $t\ge1$. On the cycle $\mathbb{Z}/N\mathbb{Z}$ ($N\ge3$), every vertex has degree~$2$, so $c_t\ge c_0=1$ forces $\pi_1(x)\ge2>1^\alpha=1$, making the two conditions incompatible at $t=1$. Our convention is to keep the paper's floor $c_t\ge c_0=1$ and set $\varphi(t)=2t^\alpha$, which gives $\pi_1(x)\ge2=2\cdot1^\alpha$; equivalently, after rescaling all conductances by $1/2$, the Lean theorem uses $c_t\ge1/2$ with $\varphi(t)=t^\alpha$. Both the lazy kernels $K_t=\frac12(I+P_t)$ and $T_{\mathrm{mer}}(\eta)$ are invariant under this rescaling, and both normalizations are machine-checked (see Appendix~B). This follows the spirit of the Remark after Definition~1.6, which allows rescaling $\pi_t$ by a non-decreasing $a_t$ to obtain another non-decreasing environment; the caveat is that in Example~2.3, $\varphi$ is defined from the conductance masses, so the factor $2$ changes $\varphi$ to $2t^\alpha$ but leaves the lazy kernels $K_t$ unchanged. The floor cannot simply be dropped: zero-conductance edges disconnect the cycle, $T_{\mathrm{mer}}$ becomes infinite, and the claimed lower bound would hold vacuously.
+
+\textbf{Strength of the constants.} At $\alpha=1/2$, $N_0(1/2)=147457$ and $b_0(1/2)\approx 2.65\times10^{-8}$. These constants are far from sharp; they are chosen to make the finite-$N$ inequalities transparent rather than to be numerically competitive. The dependence of the true constant, the logarithmic factor, and the $\eta\to0$ behavior remain open.
 
 \textbf{Fixed threshold and the logarithmic factor.} Question~2.4's displayed bound places $(1+\log(1/\eta))$ outside the $1/(1-\alpha)$ power, whereas Theorem~1.8 (p.~4), with Example~2.3 and $\varphi(t)=t^\alpha$, gives
 \[
@@ -68,20 +81,65 @@ T_{\mathrm{mer}}(\eta) \le A(\alpha)\,\big[N^2\big((\alpha+1)\log N+\log(1/\eta)
 \]
 at fixed $\eta$. Our theorem fixes $\eta=1/4$ and proves the polynomial exponent $N^{2/(1-\alpha)}$ with explicit constants $b_0(\alpha)$ and $N_0(\alpha)$ above; the all-$N\ge2$ statement with the smaller constant $b(\alpha)=\min\{b_0(\alpha),N_0(\alpha)^{-2/(1-\alpha)}\}$ is a corollary that absorbs a small-$N$ branch. Thus our result attains the polynomial exponent at fixed $\eta=1/4$, but not the $(\log N)^{1/(1-\alpha)}$ factor of Theorem~1.8, which remains open; the $\eta\to0$ dependence is also not formalized, and $b_0(\alpha)$ is not sharp.
 
-\section{Questions for your feedback}
-
-\begin{enumerate}
-  \item Is the paper-faithful normalization $c_t\ge c_0=1$ with $\varphi(t)=\sup_x\pi_t(x)=2t^\alpha$ (equivalently, after rescaling, $c_t\ge1/2$ with $\varphi(t)=t^\alpha$) the intended setting of Question~2.4?
-  \item Is the intended sharp rate of Question~2.4 the polynomial exponent $N^{2/(1-\alpha)}$ alone, or the stronger bound $N^{2/(1-\alpha)}(\log N)^{1/(1-\alpha)}$ that appears in Theorem~1.8 at fixed $\eta$? (The printed display of Question~2.4 contains no $\log N$ factor, while Theorem~1.8's upper bound does.)
-  \item Would a lower bound $T_{\mathrm{mer}}(1/4) \ge b\,N^{2/(1-\alpha)}$ count as the intended answer to Question~2.4, or do you require the $\eta$-dependence?
-\end{enumerate}
-
 \appendix
-\section{Lean formalization and numerical check}
+\section{Human-readable proof sketch}
 
-The development is formalized in Lean~4 (built on Mathlib) without \texttt{sorry} or non-standard axioms. The public repository is\\
-\codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}{https://github.com/dsillman2000/CycleMergingSharpnessQuestion}.
+Let $m=\lfloor N/4\rfloor$, $m'=m-1$, $L=\lfloor m/2\rfloor$, and write $\mu_t^x=\mathcal{L}_{K_1\cdots K_t}(x)$ and $\mu_t^x(f)=\sum_u\mu_t^x(u)f(u)$. We work in the Lean coordinates ($c_t\ge1/2$); multiplying all conductances by $2$ changes neither $K_t$ nor the laws.
 
+\noindent\textbf{Cut potential and drift.} Let $f=\mathrm{barbellPot}_N$ be $0$ on the heavy arc $A=\{0,\dots,m-1\}$, increase linearly by $1/L$ over $L$ vertices into each light bridge, and equal $1$ on the remaining vertices (including the antipodal arc $A'$). For every $t$,
+\begin{equation}
+\mu_{t+1}^x(f)-\mu_t^x(f)=\sum_u \mu_t^x(u)\big((K_{t+1}-I)f\big)(u). \label{eq:drift}
+\end{equation}
+Since $f$ is harmonic on the interior of both bridges and constant on the interior of $A$, the integrand in \eqref{eq:drift} vanishes except at $u=0$ and $u=m-1$, where it equals $1/\big(2L(\mathrm{heavyWeight}(t+1,\alpha)+1)\big)$ with $\mathrm{heavyWeight}(s,\alpha)=\max(1,s^\alpha)$. Summing \eqref{eq:drift} in time and using $f(0)=0$ gives
+\begin{equation}
+\mu_T^0(f)\le \frac1{2L}\sum_{t<T}\frac{\mu_t^0(0)+\mu_t^0(m-1)}{\mathrm{heavyWeight}(t+1,\alpha)+1}. \label{eq:cut}
+\end{equation}
+
+\noindent\textbf{Boundary occupation.} Let $g=\mathrm{arcQuadPot}_N$ equal $u(m'-u)/(m')^2$ on $A$ and $0$ off $A$. Then $0\le g\le1/4$, its one-step drift is $-1/(2(m')^2)$ on the interior of $A$, at least $(m'-1)/(4(m')^2)$ at $u=0,m'$, and $0$ off $A$. With $U_t=\mu_t^0(g)\in[0,1/4]$, this yields
+\begin{equation}
+\mu_t^0(0)+\mu_t^0(m')\le 4m'(U_{t+1}-U_t)+\frac{2}{m'}. \label{eq:quad}
+\end{equation}
+Split the sum in \eqref{eq:cut} at $t=m$. On $[0,m)$ use $\mu_t^0(0)+\mu_t^0(m')\le1$ and $\sum_{t<T}1/(\mathrm{heavyWeight}(t+1,\alpha)+1)\le1+T^{1-\alpha}/(1-\alpha)$. On $[m,T)$, insert \eqref{eq:quad}, apply Abel summation (from \texttt{sum\_mul\_sub\_le}) for the nonincreasing weights $w_k=1/(\mathrm{heavyWeight}(m+k+1,\alpha)+1)$ with $U_{m+k}\in[0,1/4]$, and bound $w_0\le m^{-\alpha}$. This yields
+\begin{equation}
+\sum_{t<T}\frac{\mu_t^0(0)+\mu_t^0(m')}{\mathrm{heavyWeight}(t+1,\alpha)+1}
+\le 1+\frac{m^{1-\alpha}}{1-\alpha}+m^{1-\alpha}+\frac{2}{m'}\left(1+\frac{T^{1-\alpha}}{1-\alpha}\right). \label{eq:occ}
+\end{equation}
+Hence $\mu_T^0(f)\le\delta_1$, where $\delta_1$ is $(2L)^{-1}$ times the right side of \eqref{eq:occ}.
+
+\noindent\textbf{Antipodal start.} For the chain started at $\lfloor N/2\rfloor$, use the mirrored cut potential (Lean's $\mathrm{antipodePot}=1-\mathrm{barbellPot}_2$) vanishing on $A'=[\lfloor N/2\rfloor,3m-1]$, and repeat the same estimates at the two endpoints of $A'$ with arc length $m_2=3m-\lfloor N/2\rfloor$ and $m_2'=m_2-1$. This gives $\mu_T^{\lfloor N/2\rfloor}(f)\ge1-\delta_2$, with $\delta_2$ the analogous expression using $m_2,m_2'$.
+
+\noindent\textbf{Conclusion.} Since $0\le f\le1$ and $T_{\mathrm{mer}}(1/4)$ is the first integer $t\ge1$ with total variation at most $1/4$,
+\[
+d_{\mathrm{TV}}\!\left(\mu_T^0,\mu_T^{\lfloor N/2\rfloor}\right)
+\ge \frac12\left|\mu_T^{\lfloor N/2\rfloor}(f)-\mu_T^0(f)\right|
+\ge \frac12\bigl(1-2\max\{\delta_1,\delta_2\}\bigr).
+\]
+For $N\ge N_0(\alpha)$ and $T<b_0(\alpha)N^{2/(1-\alpha)}$, the choices
+$N\ge(192/(1-\alpha))^{1/\alpha}$, $b_0(\alpha)^{1-\alpha}=(1-\alpha)/(32\cdot96)$, $1/L\le12/N$, $2/m'\le16/N$, and $T^{1-\alpha}\le b_0(\alpha)^{1-\alpha}N^2$ reduce each of $\delta_1,\delta_2$ to at most
+\[
+\frac6N+\frac{6N^{-\alpha}}{1-\alpha}+6N^{-\alpha}+\frac{96}{N^2}+\frac{96\,b_0(\alpha)^{1-\alpha}}{1-\alpha}.
+\]
+Each of the five terms is at most $1/32$ (using $N\ge192$ and $N^{-\alpha}\le(1-\alpha)/192$), so $\delta_1,\delta_2\le5/32<1/4$ and the total variation distance exceeds $1/4$. The constant estimate is formalized in the private lemma \texttt{doubleBarbell\_delta\_lt\_quarter}.
+
+\section{Dictionary, Lean audit, and numerical check}
+
+\noindent\textbf{Paper-to-formal dictionary.}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}}
+\hline
+Paper object & Formal object & File \\
+\hline
+$T_{\mathrm{mer}}(x,y,\eta)$ & \texttt{MergesBy}, \texttt{lawAt} & \texttt{Conjectures.lean} \\
+$K_t=\frac12(I+P_t)$ & \texttt{lazyKernel} & \texttt{Cycle.lean} \\
+$\pi_t$ & \texttt{mass} & \texttt{Cycle.lean} \\
+non-decreasing environment & \texttt{Nondecreasing} (edgewise; stronger than pointwise $\pi_t$) & \texttt{Cycle.lean} \\
+$T_{\mathrm{mer}}(\eta)=\max_{x,y}T_{\mathrm{mer}}(x,y,\eta)$ & one pair $0,\lfloor N/2\rfloor$ suffices for a lower bound & \texttt{LowerBound.lean} \\
+\hline
+\end{tabular}
+\end{center}
+To check the faithfulness of the formal statement, a reader only needs the statement in \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/Conjectures.lean\#L108}{Question\_2\_4\_sharp} / \texttt{MergesBy} in \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/Conjectures.lean}{Conjectures.lean} (about 100 lines) and the definitions in \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/Lib/FinGraph/Cycle.lean}{Cycle.lean}; the proof is in \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean}{LowerBound.lean}, and the Lean kernel checks it.
+
+\medskip
 {\raggedright
 \noindent\textbf{Main declarations.} The paper-faithful normalization theorem is
 \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L453}{question\_2\_4\_sharp\_paper\_normalization} (the scaling wrapper $c\mapsto2c$ applied to the internal-coordinate theorem
@@ -96,6 +154,19 @@ The all-$N\ge2$ corollary is
   \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L80}{doubleBarbell\_delta\_lt\_quarter} (private lemma): weighted boundary occupation and escape estimate giving $\delta<1/4$.
 \end{itemize}
 
-\noindent\textbf{Numerical consistency check.} At $\alpha=1/2$ over the sizes $N\in\{48,64,80,96\}$, the deterministic script \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/scripts/double_barbell_dp.py}{double\_barbell\_dp.py} gives $T_{\mathrm{mer}}(1/4)=9121,28559,69738,145071$, with $T_{\mathrm{mer}}(1/4)/N^4 \in [0.001702,0.001718]$ (spread $0.93\%$) and OLS log-log slope $3.9912$ against the predicted $4.00$. This is consistency evidence on the same double-barbell family over this range only: the flat $T_{\mathrm{mer}}/N^4$ prefactor argues against a large logarithmic correction there, but it is not a determination of the asymptotic rate.
+\noindent\textbf{Numerical consistency check.} To make the computation inspectable without opening the script: let $\mu_t,\nu_t$ be the laws started at $0$ and $\lfloor N/2\rfloor$, initialized as point masses; for $t=1,2,\dots$ set $\mu_t=\mu_{t-1}K_t$ and $\nu_t=\nu_{t-1}K_t$ by direct vector multiplication (no sampling), and stop at the first $t$ with $\frac12\sum_x|\mu_t(x)-\nu_t(x)|\le1/4$. This computes the pair merging time $T_{\mathrm{mer}}(0,\lfloor N/2\rfloor,1/4)$, a lower bound on the max-over-pairs $T_{\mathrm{mer}}(1/4)$, not the maximum itself. The \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/scripts/double_barbell_dp.py}{double\_barbell\_dp.py} script is a hand-transcribed stdlib-Python reimplementation (not extracted from Lean), about 170 lines, using double precision and self-checks on probability normalization, TV monotonicity, the conductance floor, and the mass identity. At $\alpha=1/2$ it gives:
+\begin{center}
+\begin{tabular}{r r r}
+\hline
+$N$ & $T_{\mathrm{mer}}(0,\lfloor N/2\rfloor,1/4)$ & $T/N^4$ \\
+\hline
+48 & 9121 & 0.001718 \\
+64 & 28559 & 0.001702 \\
+80 & 69738 & 0.001703 \\
+96 & 145071 & 0.001708 \\
+\hline
+\end{tabular}
+\end{center}
+over $N=48,64,80,96$, the OLS log-log slope is $3.9912$ against the lower-bound exponent $4.00$ and the prefactor spread is $0.93\%$. Note that $N=48$--$96$ lies far below $N_0(1/2)=147457$, and the observed prefactor ($\approx1.7\times10^{-3}$) is about $6.5\times10^4$ times the formal $b_0(1/2)\approx2.65\times10^{-8}$: the computation checks the exponent trend for this family, not the formal constants. It is a single-parameter consistency check, not a proof; the flat prefactor argues against a large logarithmic correction on this family and range, but it does not determine the asymptotic rate. The CI check is a regression guard around the observed slope/spread window, not a hypothesis test.
 
 \end{document}

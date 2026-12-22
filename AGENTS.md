@@ -44,11 +44,12 @@ and the numerical check.
   beyond LuaLaTeX is needed. `paper/main.pdf` is tracked: rebuild and commit it with any
   source change.
 - `python3 scripts/double_barbell_dp.py --alpha 0.5 --sizes 48 64 80 96` → deterministic
-  DP check of the exponent. Expected `T_mer(1/4) = 9121, 28559, 69738, 145071`, OLS
-  log-log slope `3.9912`, prefactor spread `0.93%`. The script is stdlib-only and
-  deterministic; keep both properties (CI runs it with plain `python3`).
-- CI runs `lean-action` plus that Python check, asserting slope in `(3.95, 4.05)` and
-  prefactor spread `< 2%`. Keep it green and keep the pinned action SHAs pinned.
+  pair-merging-time check (not Lean-extracted; self-checks included). Expected
+  `T_mer(0, floor(N/2), 1/4) = 9121, 28559, 69738, 145071`, OLS log-log slope `3.9912`,
+  prefactor spread `0.93%`. The script is stdlib-only and deterministic; keep both
+  properties (CI runs it with plain `python3`).
+- CI runs `lean-action` plus that Python regression guard, asserting slope in `(3.95, 4.05)`
+  and prefactor spread `< 2%`. Keep it green and keep the pinned action SHAs pinned.
 - Verify any Lean change with `make build`; a note change additionally needs `make paper`;
   a `scripts/` change needs the sweep above. Re-check that README numbers still match the
   script's output.
@@ -96,9 +97,10 @@ than no claim at all.
   `log(1/η)` dependence not formalized.
 - Keep `README.md` consistent with the note and the script: the main theorem name, the
   normalization, the four `T_mer` values, the slope, and the spread.
-- `scripts/double_barbell_dp.py` is a deterministic check of the same chain, not part of
-  the proof. If its defaults, sizes or output format change, update README, the note, and
-  the CI assertions together.
+- `scripts/double_barbell_dp.py` is a deterministic pair-merging-time consistency check of
+  the same chain (hand-transcribed, with self-checks), not part of the proof. If its
+  defaults, sizes or output format change, update README, the note, and the CI assertions
+  together.
 - Verify note changes with `make paper` and inspect `paper/main.pdf`; verify README changes
   by following every path, declaration name and number they mention.
 
