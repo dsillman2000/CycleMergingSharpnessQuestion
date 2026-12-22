@@ -1,0 +1,47 @@
+Dear Dr. Moumeni,
+
+Thank you for your paper "Quantitative merging for time inhomogeneous
+Markov chains in non-decreasing environments via functional
+inequalities." In the attached note I report a formalized Lean 4
+lower bound for Question 2.4 (p. 12): an explicit double-barbell
+conductance family on the cycle Z/NZ keeps the lazy walk unmerged
+past total variation 1/4 up to time b_0(alpha) * N^{2/(1-alpha)} for
+every alpha in (0, 1) and all sufficiently large N, with explicit
+constants. This attains the polynomial exponent in Theorem 1.8 at
+the fixed threshold eta = 1/4, though it does not match the
+(log N)^{1/(1-alpha)} factor of Theorem 1.8 or formalize the
+eta -> 0 dependence, and the constant is not sharp. The proof is
+checked by the Lean kernel with no sorry or non-standard axioms, as
+documented in the appendix; there is no need to review the Lean
+development.
+
+One small normalization point arose at t = 1: on the cycle, every
+vertex has degree 2, so the floor c_t >= c_0 = 1 forces reversible
+mass at least 2, which cannot match phi(1) = 1^alpha = 1. The note
+keeps the floor c_t >= 1 and uses phi(t) = 2 t^alpha (equivalently,
+rescaling all conductances by 1/2 gives c_t >= 1/2 with
+phi(t) = t^alpha, leaving the lazy kernels and merging times
+unchanged).
+
+I would be grateful for a brief reply on three points: (i) whether
+this repaired normalization is the intended setting of Question 2.4;
+(ii) whether the intended sharp rate is the polynomial exponent alone
+or the stronger bound including the (log N)^{1/(1-alpha)} factor from
+Theorem 1.8; and (iii) whether a lower bound at fixed eta = 1/4
+counts as the intended answer, or if the eta-dependence is required
+(and if so, whether 1 + log(1/eta) sits outside the 1/(1-alpha) power
+as printed or inside as in Theorem 1.8). A few lines on any of these
+points would be very helpful.
+
+In transparency: this note and the accompanying formalization were
+produced with AI assistance; the mathematical claims -- and any
+errors -- are my own responsibility. If the Lean formalization or the
+AI-assisted workflow happens to be of interest, I am happy to share
+notes on how it was put together.
+
+Thank you for your time and for a very thought-provoking paper.
+
+With best regards,
+David Sillman
+Independent researcher
+www.dsillman.com
