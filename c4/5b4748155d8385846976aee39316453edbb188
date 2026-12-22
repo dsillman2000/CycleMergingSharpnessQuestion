@@ -1,0 +1,23 @@
+CycleMergingSharpness/Lib/Probability/TimeInhomogeneous.lean
+  s_556d125f221cf4::t_7a113913a8e4ef 21
+CycleMergingSharpness/Lib/Probability/TotalVariation.lean
+  s_556d125f221cf4::t_c3f388087f9d86 19
+CycleMergingSharpness/Lib/FinGraph/Cycle.lean
+  s_556d125f221cf4::t_c590d1afcd1bcd 27-29,45-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c45b4748155d8385846976aee39316453edbb188",
+  "prompts": {},
+  "sessions": {
+    "s_556d125f221cf4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d65eaa349ffdweX4uAF4GtifMB",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
