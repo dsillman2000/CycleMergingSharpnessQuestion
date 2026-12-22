@@ -90,7 +90,7 @@ Let $m=\lfloor N/4\rfloor$, $m'=m-1$, $L=\lfloor m/2\rfloor$, and write $\mu_t^x
 \begin{equation}
 \mu_{t+1}^x(f)-\mu_t^x(f)=\sum_u \mu_t^x(u)\big((K_{t+1}-I)f\big)(u). \label{eq:drift}
 \end{equation}
-Since $f$ is harmonic on the interior of both bridges and constant on the interior of $A$, the integrand in \eqref{eq:drift} vanishes except at $u=0$ and $u=m-1$, where it equals $1/\big(2L(\mathrm{heavyWeight}(t+1,\alpha)+1)\big)$ with $\mathrm{heavyWeight}(s,\alpha)=\max(1,s^\alpha)$. Summing \eqref{eq:drift} in time and using $f(0)=0$ gives
+Since $f$ is affine on the interior of both bridges and constant on the interior of $A$, the integrand in \eqref{eq:drift} vanishes away from the kinks: it is nonpositive at the corners where a ramp meets the plateau value $1$, and positive only at $u=0$ and $u=m-1$, where it equals $1/\big(2L(\mathrm{heavyWeight}(t+1,\alpha)+1)\big)$ with $\mathrm{heavyWeight}(s,\alpha)=\max(1,s^\alpha)$. Summing \eqref{eq:drift} in time and using $f(0)=0$ gives
 \begin{equation}
 \mu_T^0(f)\le \frac1{2L}\sum_{t<T}\frac{\mu_t^0(0)+\mu_t^0(m-1)}{\mathrm{heavyWeight}(t+1,\alpha)+1}. \label{eq:cut}
 \end{equation}
@@ -106,9 +106,9 @@ Split the sum in \eqref{eq:cut} at $t=m$. On $[0,m)$ use $\mu_t^0(0)+\mu_t^0(m')
 \end{equation}
 Hence $\mu_T^0(f)\le\delta_1$, where $\delta_1$ is $(2L)^{-1}$ times the right side of \eqref{eq:occ}.
 
-\noindent\textbf{Antipodal start.} For the chain started at $\lfloor N/2\rfloor$, use the mirrored cut potential (Lean's $\mathrm{antipodePot}=1-\mathrm{barbellPot}_2$) vanishing on $A'=[\lfloor N/2\rfloor,3m-1]$, and repeat the same estimates at the two endpoints of $A'$ with arc length $m_2=3m-\lfloor N/2\rfloor$ and $m_2'=m_2-1$. This gives $\mu_T^{\lfloor N/2\rfloor}(f)\ge1-\delta_2$, with $\delta_2$ the analogous expression using $m_2,m_2'$.
+\noindent\textbf{Antipodal start.} For the chain started at $\lfloor N/2\rfloor$, use the mirrored cut potential (Lean's $\mathrm{antipodePot}=1-\mathrm{barbellPot}_2$) vanishing on $A'=[\lfloor N/2\rfloor,3m-1]$, and repeat the same estimates at the two endpoints of $A'$ with arc length $m_2=3m-\lfloor N/2\rfloor$ and $m_2'=m_2-1$. The drift signs are reversed in this mirror image, which is why the same occupation bound now yields a lower bound rather than an upper bound for $\mu_T^{\lfloor N/2\rfloor}(f)$. This gives $\mu_T^{\lfloor N/2\rfloor}(f)\ge1-\delta_2$, with $\delta_2$ the analogous expression using $m_2,m_2'$.
 
-\noindent\textbf{Conclusion.} Since $0\le f\le1$ and $T_{\mathrm{mer}}(1/4)$ is the first integer $t\ge1$ with total variation at most $1/4$,
+\noindent\textbf{Conclusion.} Since $0\le f\le1$,
 \[
 d_{\mathrm{TV}}\!\left(\mu_T^0,\mu_T^{\lfloor N/2\rfloor}\right)
 \ge \frac12\left|\mu_T^{\lfloor N/2\rfloor}(f)-\mu_T^0(f)\right|
@@ -119,7 +119,7 @@ $N\ge(192/(1-\alpha))^{1/\alpha}$, $b_0(\alpha)^{1-\alpha}=(1-\alpha)/(32\cdot96
 \[
 \frac6N+\frac{6N^{-\alpha}}{1-\alpha}+6N^{-\alpha}+\frac{96}{N^2}+\frac{96\,b_0(\alpha)^{1-\alpha}}{1-\alpha}.
 \]
-Each of the five terms is at most $1/32$ (using $N\ge192$ and $N^{-\alpha}\le(1-\alpha)/192$), so $\delta_1,\delta_2\le5/32<1/4$ and the total variation distance exceeds $1/4$. The constant estimate is formalized in the private lemma \texttt{doubleBarbell\_delta\_lt\_quarter}.
+Each of the five terms is at most $1/32$ (using $N\ge192$ and $N^{-\alpha}\le(1-\alpha)/192$), so $\delta_1,\delta_2\le5/32<1/4$ and the total variation distance exceeds $1/4$. (In fact, for $0\le f\le1$ the sharper inequality $d_{\mathrm{TV}}\ge|\mu_T^{\lfloor N/2\rfloor}(f)-\mu_T^0(f)|$ gives $d_{\mathrm{TV}}\ge11/16$; the Lean development uses the nonsharp factor $2$ and states the weaker level $1/4$ for definiteness.) The constant estimate is formalized in the private lemma \texttt{doubleBarbell\_delta\_lt\_quarter}.
 
 \section{Dictionary, Lean audit, and numerical check}
 
@@ -154,7 +154,7 @@ The all-$N\ge2$ corollary is
   \item \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/CycleMergingSharpness/P25_EJP1456/LowerBound.lean\#L80}{doubleBarbell\_delta\_lt\_quarter} (private lemma): weighted boundary occupation and escape estimate giving $\delta<1/4$.
 \end{itemize}
 
-\noindent\textbf{Numerical consistency check.} To make the computation inspectable without opening the script: let $\mu_t,\nu_t$ be the laws started at $0$ and $\lfloor N/2\rfloor$, initialized as point masses; for $t=1,2,\dots$ set $\mu_t=\mu_{t-1}K_t$ and $\nu_t=\nu_{t-1}K_t$ by direct vector multiplication (no sampling), and stop at the first $t$ with $\frac12\sum_x|\mu_t(x)-\nu_t(x)|\le1/4$. This computes the pair merging time $T_{\mathrm{mer}}(0,\lfloor N/2\rfloor,1/4)$, a lower bound on the max-over-pairs $T_{\mathrm{mer}}(1/4)$, not the maximum itself. The \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/scripts/double_barbell_dp.py}{double\_barbell\_dp.py} script is a hand-transcribed stdlib-Python reimplementation (not extracted from Lean), about 170 lines, using double precision and self-checks on probability normalization, TV monotonicity, the conductance floor, and the mass identity. At $\alpha=1/2$ it gives:
+\noindent\textbf{Numerical consistency check.} To make the computation inspectable without opening the script: let $\mu_t,\nu_t$ be the laws started at $0$ and $\lfloor N/2\rfloor$, initialized as point masses; for $t=1,2,\dots$ set $\mu_t=\mu_{t-1}K_t$ and $\nu_t=\nu_{t-1}K_t$ by direct vector multiplication (no sampling), and stop at the first $t$ with $\frac12\sum_x|\mu_t(x)-\nu_t(x)|\le1/4$. This computes the pair merging time $T_{\mathrm{mer}}(0,\lfloor N/2\rfloor,1/4)$, a lower bound on the max-over-pairs $T_{\mathrm{mer}}(1/4)$, not the maximum itself. The \codelink{https://github.com/dsillman2000/CycleMergingSharpnessQuestion/blob/main/scripts/double_barbell_dp.py}{double\_barbell\_dp.py} script is a hand-transcribed stdlib-Python reimplementation (not extracted from Lean), about 170 lines, using double precision and self-checks on probability normalization, TV monotonicity, the conductance floor, and the mass identity. At $\alpha=1/2$, the script gives the following results.
 \begin{center}
 \begin{tabular}{r r r}
 \hline
@@ -167,6 +167,6 @@ $N$ & $T_{\mathrm{mer}}(0,\lfloor N/2\rfloor,1/4)$ & $T/N^4$ \\
 \hline
 \end{tabular}
 \end{center}
-over $N=48,64,80,96$, the OLS log-log slope is $3.9912$ against the lower-bound exponent $4.00$ and the prefactor spread is $0.93\%$. Note that $N=48$--$96$ lies far below $N_0(1/2)=147457$, and the observed prefactor ($\approx1.7\times10^{-3}$) is about $6.5\times10^4$ times the formal $b_0(1/2)\approx2.65\times10^{-8}$: the computation checks the exponent trend for this family, not the formal constants. It is a single-parameter consistency check, not a proof; the flat prefactor argues against a large logarithmic correction on this family and range, but it does not determine the asymptotic rate. The CI check is a regression guard around the observed slope/spread window, not a hypothesis test.
+Over $N=48,64,80,96$, the OLS log-log slope is $3.9912$ against the lower-bound exponent $4.00$ and the prefactor spread is $0.93\%$. Note that $N=48$--$96$ lies far below $N_0(1/2)=147457$, and the observed prefactor ($\approx1.7\times10^{-3}$) is about $6.5\times10^4$ times the formal $b_0(1/2)\approx2.65\times10^{-8}$: the computation checks the exponent trend for this family, not the formal constants. It is a single-parameter consistency check, not a proof; the flat prefactor argues against a large logarithmic correction on this family and range, but it does not determine the asymptotic rate. The CI check is a regression guard around the observed slope/spread window, not a hypothesis test.
 
 \end{document}
